@@ -21,7 +21,7 @@ Chaque dossier de menu (`apprendre/`, `simulation/`, `entretien/`) a **sa propre
 - Ne crée, ne modifie et ne supprime **aucun fichier en dehors de ton dossier**, même pour « réparer » quelque chose chez les autres. Si tu vois un problème ailleurs, signale-le à l'utilisateur.
 
 ### 2. On prévient avant de modifier `commun/` ou `index.html`
-`commun/`, `index.html` et ce `README.md` sont partagés par tout le monde.
+`commun/`, `index.html`, `.github/` et ce `README.md` sont partagés par tout le monde.
 - **Avant** de les modifier : explique à l'utilisateur ce que tu veux changer et pourquoi, puis **attends son accord explicite**. Il préviendra les autres.
 - Dans le message de commit, préfixe `commun :` et décris le changement pour que les autres le voient.
 - Si ton menu a besoin d'un style ou d'une fonction, écris-le d'abord **dans ton dossier** (dans ta page ou dans un fichier `ton-dossier/xxx.js`). On ne le déplace dans `commun/` que si plusieurs menus en ont besoin.
@@ -78,6 +78,9 @@ simulation/             Menu Simulation
   index.html            Page de départ « en préparation », à remplacer
 entretien/              Menu Entretien
   index.html            Page de départ « en préparation », à remplacer
+.github/                Publication : prévenir avant de modifier
+  workflows/pages.yml   Publie le site à chaque envoi sur main
+  construire_site.py    Ajoute au site une copie de chaque ancien commit (versions/)
 .nojekyll               Demande à GitHub Pages de servir les fichiers tels quels
 ```
 
@@ -180,5 +183,14 @@ Ouvrir directement `index.html` dans le navigateur marche aussi. L'intro ne se j
 
 ## Mise en ligne
 
-Dans les réglages du dépôt sur GitHub : **Settings → Pages → Source : Deploy from a branch**, branche `main`, dossier `/ (root)`.
-Ensuite chaque `push` sur `main` met le site à jour en une à deux minutes : https://maxouzzzz.github.io/bourse-app/
+Réglage à faire une fois dans les réglages du dépôt sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+Ensuite, à chaque `push` sur `main`, l'action « Publier le site » (`.github/workflows/pages.yml`) met le site à jour en une à deux minutes : https://maxouzzzz.github.io/bourse-app/
+Pour suivre une publication : onglet **Actions** du dépôt.
+
+## Anciennes versions (une par commit)
+
+À chaque publication, `.github/construire_site.py` ajoute au site une copie de **chaque commit** de `main` qui contient un `index.html`, dans `versions/<commit>/` (par exemple `versions/3a67ef4/index.html`), et leur liste dans `versions/versions.json`.
+- Dans l'appli, **Options → Version de l'appli** permet d'ouvrir n'importe quelle ancienne version.
+- Dans une ancienne version, un bandeau en bas à gauche permet de passer à une autre version ou de revenir à la **version actuelle**.
+- Ces copies n'existent que sur le site en ligne : en local, la liste n'apparaît pas. Rien à faire de son côté : il suffit de faire des commits avec des messages clairs, ce sont eux qui s'affichent dans la liste.
+- Un ancien commit est montré tel qu'il était : ses données enregistrées dans le navigateur peuvent se mélanger avec celles de la version actuelle (même `localStorage`).
