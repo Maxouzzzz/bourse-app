@@ -2,7 +2,7 @@
    À utiliser dans les nouvelles pages : style="background: var(--fond); color: var(--texte)".
    Les écrans existants ont leurs couleurs écrites en dur : ne pas les réécrire pour autant. */
 :root {
-  /* Versions A et C : thème sombre */
+  /* Thème normal et thème de Noël (tous deux sombres) */
   --fond: #0A0B0D;          /* fond de l'écran */
   --surface: #14161A;       /* cartes, blocs */
   --surface-2: #1C1F24;     /* séparateurs, boutons secondaires */
@@ -18,22 +18,10 @@
   --violet: #8B7CF6;
   --bleu: #4C8DFF;
   --creme: #F6F4EF;         /* cartes de cours */
-  --rouge-noel: #E0251B;    /* version C (Noël) */
+  --rouge-noel: #E0251B;    /* thème de Noël */
   --or-noel: #F5C451;
-
-  /* Version B : thème clair et arrondi */
-  --b-fond: #F3F0FF;
-  --b-surface: #FFFFFF;
-  --b-texte: #1B1340;
-  --b-texte-doux: #5C5780;
-  --b-violet: #5B3DF5;
-  --b-violet-clair: #EEEAFE;
-  --b-jaune: #FFC93C;
-  --b-vert: #18B26B;
-  --b-rouge: #FF6B5A;
 
   /* Typographies */
   --police: Inter, system-ui, sans-serif;
   --police-titre: 'Inter Tight', Inter, sans-serif;
-  --b-police: Nunito, sans-serif;
 }

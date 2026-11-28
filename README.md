@@ -53,7 +53,7 @@ Si `git pull --rebase` signale un conflit :
 ### 6. Contraintes techniques (GitHub Pages)
 - **Uniquement des fichiers statiques** : HTML, CSS, JS. Pas de npm, pas de framework, rien à compiler. Ce qui est dans le dépôt est exactement ce qui est mis en ligne.
 - **Toujours des chemins relatifs** : `../commun/style.css`, `carte.html`. Jamais `/commun/...` : le site est servi depuis `https://maxouzzzz.github.io/bourse-app/`, un chemin qui commence par `/` casserait.
-- **Tester avant d'envoyer** : ouvrir la page dans un navigateur, vérifier qu'il n'y a pas d'erreur dans la console et que les liens marchent (barre d'onglets en bas comprise), dans les versions A, B et C.
+- **Tester avant d'envoyer** : ouvrir la page dans un navigateur, vérifier qu'il n'y a pas d'erreur dans la console et que les liens marchent (barre d'onglets en bas comprise), avec le thème normal **et** le thème de Noël (menu Options → Thème).
 
 ---
 
@@ -65,10 +65,10 @@ commun/                 Partagé : prévenir avant de modifier
   couleurs.css          Couleurs et polices (variables CSS) à utiliser dans les nouvelles pages
   style.css             Styles partagés : barre du prototype, cadre du téléphone, intros, défi, connexion, Noël
   navigation.js         Barre du haut, cadre du téléphone, table écran → page (PAGES), changement de page
-  moteur.js             Moteur des écrans : modèles, {{ }}, sc-if, sc-for, versions, mise à l'échelle
+  moteur.js             Moteur des écrans : modèles, {{ }}, sc-if, sc-for, thèmes, mise à l'échelle
   intro.js              Animations d'ouverture (accueil uniquement)
   defi.js               « Le défi du jour » (accueil uniquement)
-  connexion.js          Version D : parcours de première connexion (accueil uniquement)
+  connexion.js          Première connexion, proposée à l'ouverture (accueil uniquement)
 apprendre/              Menu Apprendre
   index.html            Parcours (étapes du niveau)
   carte.html            Cartes de cours d'un chapitre
@@ -81,16 +81,21 @@ entretien/              Menu Entretien
 .nojekyll               Demande à GitHub Pages de servir les fichiers tels quels
 ```
 
-## Les versions A, B, C et D
+## Thème normal, thème de Noël et première connexion
 
-La maquette existe en plusieurs versions, choisies avec la barre en haut de l'écran :
-- **A** : sombre, vert. **B** : clair, violet, arrondi (police Nunito). **C** : sombre, édition de Noël.
-- **D** : parcours de première connexion (sur l'accueil, puis bascule en version A).
+L'appli a **deux thèmes**, tous deux sombres :
+- **normal** : fond noir, vert (c'était la version A de la maquette) ;
+- **Noël** : guirlande, neige, sapin, intros et défi du jour de Noël (c'était la version C).
 
-Le choix est gardé dans le navigateur (`localStorage`, clé `proto-version`) et suit l'utilisateur d'une page à l'autre.
-Le bouton **Options** (en haut à droite) permet d'aller directement à un écran ; sur l'accueil, il permet aussi de choisir l'intro, le type de défi du jour et de rejouer l'intro.
+Par défaut le thème suit la date : **Noël du 15 novembre au 6 janvier**, normal le reste de l'année. Le bouton **Options** (en haut à droite) permet de forcer un thème (`Thème · normal` / `Thème · Noël`) ; le choix est gardé dans le navigateur (`localStorage`, clé `bourse-theme`).
 
-Chaque écran a donc **un modèle par version** : `tpl-V1Nom` (A), `tpl-V2Nom` (B), `tpl-V3Nom` (C). Quand tu crées un écran, fais au minimum la version A ; pour B et C, tu peux copier A en attendant.
+**Première connexion** : à la première ouverture de l'accueil, l'appli joue l'intro puis le parcours de première connexion (compte, prénom, niveau, objectifs, rythme, rappel). Une fois terminé, il ne revient plus (clé `bourse-connexion-faite`) et la première carte s'ouvre. Pour le revoir : Options → **Revoir la première connexion**.
+
+Options permet aussi d'aller directement à un écran et, sur l'accueil, de choisir l'intro, le type de défi du jour et de rejouer l'intro.
+
+Chaque écran a donc **un modèle par thème** : `tpl-V1Nom` (normal) et `tpl-V2Nom` (Noël). Quand tu crées un écran, fais au minimum `tpl-V1Nom` ; pour `tpl-V2Nom`, tu peux copier le V1 en attendant (la neige et la guirlande se dessinent dans le modèle, voir ceux de l'accueil).
+
+Dans le code, les thèmes gardent les lettres de la maquette : `version` vaut `'A'` (normal), `'C'` (Noël) ou `'D'` (première connexion en cours).
 
 ## Comment est faite une page
 
@@ -117,10 +122,10 @@ Chaque écran est dessiné à la taille d'un téléphone, **390 × 844 px** ; `c
     <sc-for list="{{ lignes }}" as="l"><div>{{ l.nom }} : {{ l.prix }} €</div></sc-for>
     <button type="button" onClick="{{ acheter }}">Acheter</button>
     <a href="Carte.dc.html">Ouvrir les cartes</a>
-    <!-- barre d'onglets : copier le <nav> du modèle de la même version et changer l'onglet actif -->
+    <!-- barre d'onglets : copier le <nav> d'une page du même thème et changer l'onglet actif -->
   </div>
 </template>
-<!-- tpl-V2Simulation, tpl-V3Simulation … -->
+<!-- tpl-V2Simulation : la même page pour le thème de Noël -->
 
 <script src="../commun/moteur.js"></script>
 <script>
@@ -143,7 +148,7 @@ demarrer();
 ```
 
 Points importants :
-- `data-racine` vaut `""` à la racine et `"../"` dans un dossier de menu. `data-ecran` est le nom de l'écran sans préfixe de version.
+- `data-racine` vaut `""` à la racine et `"../"` dans un dossier de menu. `data-ecran` est le nom de l'écran sans le préfixe `V1`/`V2`.
 - L'ordre des scripts compte : `navigation.js` juste après `<body>`, puis les modèles, puis `moteur.js`, puis tes écrans, puis `demarrer()`.
 
 | Dans un modèle | Effet |
@@ -153,13 +158,13 @@ Points importants :
 | `<sc-for list="{{ liste }}" as="el">…</sc-for>` | répété pour chaque élément ; `{{ el.champ }}`, `{{ $index }}` |
 | `onClick="{{ fonction }}"` | appelle une fonction renvoyée par `renderVals()` |
 | `this.setState({ … })` | met à jour l'état et redessine l'écran |
-| `<a href="Nom.dc.html">` | va à l'écran `Nom` dans la version en cours (`Accueil`, `Parcours`, `Carte`, `Serie`, `Profil`, `Simulation`, `Entretien`, `Defi`) ; s'il est dans une autre page, la page s'ouvre |
+| `<a href="Nom.dc.html">` | va à l'écran `Nom` dans le thème en cours (`Accueil`, `Parcours`, `Carte`, `Serie`, `Profil`, `Simulation`, `Entretien`, `Defi`) ; s'il est dans une autre page, la page s'ouvre |
 
 Pas de calcul à l'intérieur des `{{ }}` : on calcule dans `renderVals()` et on renvoie le résultat.
 
 **Ajouter une page à un menu** : créer `ton-dossier/nouvelle.html` sur le modèle ci-dessus (`data-ecran="Nouvelle"`, modèles `tpl-V1Nouvelle`…), puis ajouter `Nouvelle: 'ton-dossier/nouvelle.html'` dans `PAGES` de `commun/navigation.js` (avec accord, règle 2). Pour qu'elle apparaisse dans le menu Options, l'ajouter aussi à `SCREENS`.
 
-**Couleurs** : utiliser les variables de `commun/couleurs.css` (`var(--vert)`, `var(--rouge)`, `var(--surface)`, `var(--b-violet)`…). Vert = hausse et action principale, rouge = baisse et erreur.
+**Couleurs** : utiliser les variables de `commun/couleurs.css` (`var(--vert)`, `var(--rouge)`, `var(--surface)`, `var(--orange)`…). Vert = hausse et action principale, rouge = baisse et erreur.
 
 **Données** : pas de serveur. Ce qu'on veut garder se met dans `localStorage`, avec une clé propre à son menu (`simulation-…`, `entretien-…`) pour ne pas écraser celles des autres. Les données affichées pour l'instant sont des exemples.
 
@@ -171,7 +176,7 @@ Pas de calcul à l'intérieur des `{{ }}` : on calcule dans `renderVals()` et on
 python3 -m http.server 8000
 # puis ouvrir http://localhost:8000/
 ```
-Ouvrir directement `index.html` dans le navigateur marche aussi. L'intro ne se joue qu'une fois par onglet : ouvrir un nouvel onglet, changer de version ou utiliser « Rejouer » (Options) pour la revoir.
+Ouvrir directement `index.html` dans le navigateur marche aussi. L'intro ne se joue qu'une fois par onglet : ouvrir un nouvel onglet, changer de thème ou utiliser « Rejouer » (Options) pour la revoir.
 
 ## Mise en ligne
 

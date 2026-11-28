@@ -12,10 +12,9 @@ const WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
 const stage = document.getElementById('stage');
 const frame = document.getElementById('frame');
 const select = document.getElementById('screen');
-const segBtns = document.querySelectorAll('.seg button');
+const segBtns = [];
 
-let version = 'A', current = null, inst = null;
-try { const v = localStorage.getItem('proto-version'); if (v === 'A' || v === 'B' || v === 'C' || v === 'D') version = v; } catch (e) {}
+let version = versionDuTheme(), current = null, inst = null;
 
 function lookup(path, scopes) {
   path = path.trim();
@@ -106,8 +105,6 @@ function menuEcrans(v) {
 
 function setVersion(v, auDemarrage) {
   version = v;
-  try { localStorage.setItem('proto-version', v); } catch (e) {}
-  segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
   if (!EST_ACCUEIL) {
     if (v === 'D') { allerPage('Accueil'); return; }
     menuEcrans(v);
@@ -150,7 +147,15 @@ stage.addEventListener('keydown', e => {
   e.preventDefault();
   ouvrirLien(a);
 });
-segBtns.forEach(b => b.addEventListener('click', () => setVersion(b.dataset.v)));
+const themeSel = document.getElementById('theme');
+themeSel.addEventListener('change', () => {
+  try { localStorage.setItem('bourse-theme', themeSel.value); } catch (e) {}
+  if (version !== 'D') setVersion(versionDuTheme());
+});
+document.getElementById('revoir-connexion').addEventListener('click', () => {
+  try { localStorage.removeItem('bourse-connexion-faite'); } catch (e) {}
+  if (EST_ACCUEIL) setVersion('D'); else allerPage('Accueil');
+});
 select.addEventListener('change', () => {
   if (version !== 'D' || !EST_ACCUEIL) { go(select.value); return; }
   clearTimeout(splashTimer); splash.replaceChildren(); djTimers.forEach(clearTimeout);
@@ -172,8 +177,8 @@ function fit() {
 
 /* À appeler en dernier dans chaque page, une fois ses écrans déclarés. */
 function demarrer() {
-  if (!EST_ACCUEIL && version === 'D') version = 'A';
-  setVersion(version, true);
+  themeSel.value = themeChoisi();
+  setVersion(EST_ACCUEIL && !connexionFaite() ? 'D' : versionDuTheme(), true);
   fit();
   new ResizeObserver(fit).observe(document.body);
 }

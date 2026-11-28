@@ -1,5 +1,5 @@
-/* Version D : parcours de première connexion (accueil uniquement).
-   À la fin, on passe en version A et on ouvre la première carte (apprendre/carte.html). */
+/* Première connexion (version D, accueil uniquement) : proposée à l'ouverture tant qu'elle n'est pas terminée.
+   À la fin, on la note comme faite et on ouvre la première carte (apprendre/carte.html). */
 /* ——— Première connexion (onboarding) ——— */
 const onboard = document.getElementById('onboard');
 const OB_STEPS = ['welcome', 'account', 'email', 'name', 'level', 'goals', 'pace', 'reminder', 'plan'];
@@ -40,14 +40,14 @@ function obClose() {
   clearTimeout(obTimer);
   onboard.replaceChildren();
   OB = null;
-  // fin du parcours : on ouvre la première carte dans l'appli (version A)
-  version = 'A';
-  try { localStorage.setItem('proto-version', 'A'); } catch (e) {}
+  // fin du parcours : on la note comme faite et on ouvre la première carte, dans le thème du moment
+  try { localStorage.setItem('bourse-connexion-faite', '1'); } catch (e) {}
+  version = versionDuTheme();
   segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'A')));
   select.innerHTML = SCREENS.A.map(([n, label]) => '<option value="' + n + '">' + label + '</option>').join('');
   introSel.value = introChoice.A;
   defiSel.disabled = false;
-  go('V1Carte');
+  go('Carte');
 }
 function obScreen() {
   const s = OB_STEPS[OB.step];
