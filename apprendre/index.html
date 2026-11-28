@@ -21,67 +21,95 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
     </a>
     <span style="font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 700; flex-grow: 1">Parcours</span>
-    <span style="font-size: 13px; color: #8D929B">Niveau 1 sur 5</span>
+    <span style="font-size: 13px; color: #8D929B">Niveau {{niveau.n}} sur {{nbNiveaux}}</span>
   </div>
 
   <div style="background: #2BD67B; color: #04200F; border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 12px">
     <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
-      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.75">NIVEAU 1</span>
-      <span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">Les bases de la finance</span>
-      <span style="font-size: 13px; font-weight: 500; opacity: 0.8">2 étapes terminées sur 6</span>
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.75">NIVEAU {{niveau.n}}</span>
+      <span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">{{niveau.titre}}</span>
+      <span style="font-size: 13px; font-weight: 500; opacity: 0.8">{{resume}}</span>
     </div>
-    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 56px; border-radius: 16px; background: #04200F; color: #2BD67B; font-size: 10px; font-weight: 700">
+    <a aria-label="Fiches : {{nbFiches}} enregistrées" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 56px; border-radius: 16px; background: #04200F; color: #2BD67B; font-size: 10px; font-weight: 700">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>Fiches
     </a>
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 4px">
-    <div style="display: flex; align-items: center; gap: 14px; padding-left: 40px">
-      <span style="width: 64px; height: 64px; border-radius: 999px; background: #2BD67B; color: #04200F; box-shadow: 0 5px 0 #179B55; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">La finance, c'est quoi ?</span><span style="font-size: 12px; color: #8D929B">6 cartes · fait</span></span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 14px; padding-left: 92px">
-      <span style="width: 64px; height: 64px; border-radius: 999px; background: #2BD67B; color: #04200F; box-shadow: 0 5px 0 #179B55; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Épargne et intérêts</span><span style="font-size: 12px; color: #8D929B">7 cartes · fait</span></span>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 10px; padding-left: 70px">
-      <a href="carte.html" style="align-self: flex-start; background: #F6F4EF; color: #0A0B0D; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
-        <span style="font-size: 11px; font-weight: 700; color: #179B55; letter-spacing: 0.06em">EN COURS · 3 / 8</span>
-        <span style="font-size: 15px; font-weight: 700">Qu'est-ce qu'une action ?</span>
-      </a>
-      <a href="carte.html" aria-label="Reprendre le chapitre" style="margin-left: 44px; width: 84px; height: 84px; border-radius: 999px; border: 4px solid #2BD67B; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
-        <span style="width: 64px; height: 64px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; box-shadow: 0 5px 0 #B9B5AB; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>
-      </a>
-    </div>
-
-    <div style="display: flex; align-items: center; gap: 14px; padding-left: 92px">
-      <span style="width: 64px; height: 64px; border-radius: 999px; background: #1C1F24; color: #5E636C; box-shadow: 0 5px 0 #101215; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #A9AEB6">Les obligations</span><span style="font-size: 12px; color: #8D929B">6 cartes</span></span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 14px; padding-left: 40px">
-      <span style="width: 64px; height: 64px; border-radius: 999px; background: #1C1F24; color: #5E636C; box-shadow: 0 5px 0 #101215; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
-      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #A9AEB6">PEA, CTO, assurance-vie</span><span style="font-size: 12px; color: #8D929B">8 cartes</span></span>
-    </div>
-    <div style="display: flex; align-items: center; gap: 14px; padding-left: 92px">
-      <span style="width: 64px; height: 64px; border-radius: 20px; background: #2A2113; color: #F5A524; box-shadow: 0 5px 0 #17120A; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
-      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #A9AEB6">Test du niveau 1</span><span style="font-size: 12px; color: #8D929B">10 questions · +100 XP</span></span>
-    </div>
+    <sc-for list="{{etapes}}" as="e">
+      <sc-if value="{{e.fait}}">
+        <a href="{{e.lien}}" aria-label="{{e.titre}} : {{e.detail}}" style="display: flex; align-items: center; gap: 14px; padding-left: {{e.retrait}}px">
+          <span style="width: 64px; height: 64px; border-radius: 999px; background: #2BD67B; color: #04200F; box-shadow: 0 5px 0 #179B55; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{e.titre}}</span><span style="font-size: 12px; color: #8D929B">{{e.detail}}</span></span>
+        </a>
+      </sc-if>
+      <sc-if value="{{e.enCours}}">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-left: 70px">
+          <a href="{{e.lien}}" style="align-self: flex-start; background: #F6F4EF; color: #0A0B0D; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 11px; font-weight: 700; color: #179B55; letter-spacing: 0.06em">{{e.detail}}</span>
+            <span style="font-size: 15px; font-weight: 700">{{e.titre}}</span>
+          </a>
+          <a href="{{e.lien}}" aria-label="Reprendre le chapitre" style="margin-left: 44px; width: 84px; height: 84px; border-radius: 999px; border: 4px solid #2BD67B; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+            <span style="width: 64px; height: 64px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; box-shadow: 0 5px 0 #B9B5AB; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>
+          </a>
+        </div>
+      </sc-if>
+      <sc-if value="{{e.verrouChapitre}}">
+        <div style="display: flex; align-items: center; gap: 14px; padding-left: {{e.retrait}}px">
+          <span style="width: 64px; height: 64px; border-radius: 999px; background: #1C1F24; color: #5E636C; box-shadow: 0 5px 0 #101215; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #A9AEB6">{{e.titre}}</span><span style="font-size: 12px; color: #8D929B">{{e.detail}}</span></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{e.verrouTest}}">
+        <div style="display: flex; align-items: center; gap: 14px; padding-left: {{e.retrait}}px">
+          <span style="width: 64px; height: 64px; border-radius: 20px; background: #2A2113; color: #F5A524; box-shadow: 0 5px 0 #17120A; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+          <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #A9AEB6">{{e.titre}}</span><span style="font-size: 12px; color: #8D929B">{{e.detail}}</span></span>
+        </div>
+      </sc-if>
+    </sc-for>
   </div>
 
   <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px">
     <span style="flex-grow: 1; height: 1px; background: #1C1F24"></span>
-    <span style="font-size: 12px; font-weight: 600; color: #8D929B; letter-spacing: 0.04em">NIVEAU 2 · LES MARCHÉS FINANCIERS</span>
+    <span style="font-size: 12px; font-weight: 600; color: #8D929B; letter-spacing: 0.04em">{{suivant}}</span>
     <span style="flex-grow: 1; height: 1px; background: #1C1F24"></span>
   </div>
 </div>
 </template>
 <script src="../commun/config.js"></script>
 <script src="../commun/moteur.js"></script>
+<script src="contenu.js"></script>
+<script src="../commun/donnees.js"></script>
 <script src="../commun/noel.js"></script>
 <script>
 class Ecran extends Appli.Ecran {
-  renderVals() { return {}; }
+  renderVals() {
+    const et = Donnees.etapes();
+    const niv = et.niveau;
+    const suivant = CONTENU.niveaux[CONTENU.niveaux.indexOf(niv) + 1];
+    let alterne = 0;
+    const etapes = et.liste.map((e) => {
+      const retrait = alterne++ % 2 === 0 ? 40 : 92;
+      let detail;
+      if (e.test) detail = e.nbQuestions + ' questions · +' + e.xp + ' XP' + (e.disponible ? '' : ' · bientôt');
+      else if (e.fait) detail = e.nb + ' cartes · fait';
+      else if (e.etat === 'enCours') detail = (e.vue ? 'EN COURS · ' + (e.vue + 1) + ' / ' + e.nb : 'À COMMENCER · ' + e.nb + ' CARTES');
+      else detail = e.nb + ' cartes' + (e.disponible ? '' : ' · bientôt');
+      return {
+        titre: e.titre, detail, retrait,
+        lien: e.disponible ? 'carte.html?chapitre=' + e.id : null,
+        fait: e.fait, enCours: e.etat === 'enCours',
+        verrouChapitre: e.etat === 'verrou' && !e.test, verrouTest: e.etat === 'verrou' && !!e.test
+      };
+    });
+    const faits = et.liste.filter((e) => e.fait).length;
+    return {
+      niveau: niv, nbNiveaux: CONTENU.nbNiveaux,
+      resume: faits + (faits > 1 ? ' étapes terminées' : ' étape terminée') + ' sur ' + et.liste.length,
+      etapes, nbFiches: Donnees.fiches().length,
+      suivant: suivant ? ('Niveau ' + suivant.n + ' · ' + suivant.titre).toUpperCase() : ''
+    };
+  }
 }
 
 Appli.monter(Ecran);

@@ -10,8 +10,7 @@
 let daily = null;
 let version = 'A';
 const DJ_ORDER = ['mot', 'rev', 'actu'];
-let djCount = 0, djTimers = [];
-try { djCount = Number(localStorage.getItem('bourse-defi') || 0) || 0; } catch (e) {}
+let djTimers = [];
 const DJ_COL = {
   A: { mot: ['#8B7CF6', '#160F3A', '#160F3A', '#FFFFFF'], rev: ['#F6F4EF', '#0A0B0D', '#0A0B0D', '#F6F4EF'], actu: ['#4C8DFF', '#04173D', '#04173D', '#FFFFFF'] },
   C: null,
@@ -115,8 +114,12 @@ function showDaily(force) {
   version = Appli.estNoel() ? 'C' : 'A';
   djClear();
   let type = ({ alternance: 'auto', mot: 'mot', revision: 'rev', actu: 'actu', aucun: 'none' })[(window.CONFIG && CONFIG.defi) || 'alternance'] || 'auto';
-  if (type === 'none' && !force) { daily.replaceChildren(); return; }
-  if (type === 'auto' || type === 'none') { type = DJ_ORDER[djCount % 3]; djCount++; try { localStorage.setItem('bourse-defi', String(djCount)); } catch (e) {} }
+  const fait = Donnees.defiDuJour();
+  if ((type === 'none' || fait) && !force) { daily.replaceChildren(); return; }
+  // Le même défi toute la journée : mot du jour → révision → actualité, en alternance
+  if (type === 'auto' || type === 'none') { const p = Donnees.jour().split('-').map(Number); type = DJ_ORDER[Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5) % 3]; }
+  if (fait) type = fait.type;
+  const deja = fait ? fait.reponse : null;
   const [longDate] = djDate();
   const conf = [['#FF5A3C', 40, 70, 25], ['#F5A524', 270, 60, -20], ['#2BD67B', 300, 300, 35], ['#FFFFFF', 50, 330, -30], ['#8B7CF6', 250, 380, 15], ['#FFC93C', 90, 180, 50]]
     .map(([c, x, y, r]) => version === 'C' ? [({ '#FF5A3C': '#E0251B', '#8B7CF6': '#FFFFFF', '#FFC93C': '#FFFFFF' })[c] || c, x, y, r] : [c, x, y, r])
@@ -127,8 +130,8 @@ function showDaily(force) {
     '<button type="button" class="dj-later" data-dj="close">Plus tard</button>' +
     '<div class="dj-title"><div class="dj-title-in"><b>Le défi</b><b>du jour</b><span class="dj-date">' + (version === 'C' ? djXmasDate() : longDate) + '</span></div></div>' +
     '<div class="dj-back b2" aria-hidden="true"></div><div class="dj-back b1" aria-hidden="true"></div>' +
-    '<div class="dj-card"><div class="dj-flip"><div class="dj-face dj-mys" aria-hidden="true"><span class="c1"></span><span class="c2"></span>' + conf + '<span class="q">?</span><span class="lbl" style="display:flex;align-items:center;gap:8px">' + LOGO_SVG + 'Défi du jour</span></div>' + djFront(type, null) + '</div></div>' +
-    '<div class="dj-actions">' + djActions(type, null) + '</div></div>';
+    '<div class="dj-card"><div class="dj-flip"><div class="dj-face dj-mys" aria-hidden="true"><span class="c1"></span><span class="c2"></span>' + conf + '<span class="q">?</span><span class="lbl" style="display:flex;align-items:center;gap:8px">' + LOGO_SVG + 'Défi du jour</span></div>' + djFront(type, deja) + '</div></div>' +
+    '<div class="dj-actions">' + djActions(type, deja) + '</div></div>';
   const el = daily.firstElementChild;
   el.dataset.type = type;
   const t = el.querySelector('.dj-title');
@@ -143,7 +146,11 @@ function surClic(e) {
   const el = daily.firstElementChild;
   const kind = b.getAttribute('data-dj');
   if (kind === 'close') { djClose(); return; }
-  djRender(el, el.dataset.type, b.getAttribute('data-v'));
+  if (Donnees.defiDuJour()) return;
+  const type = el.dataset.type, v = b.getAttribute('data-v');
+  const xp = type === 'mot' ? 5 : type === 'rev' ? (v === 'b' ? 10 : 0) : (v === 'up' ? 10 : 0);
+  djRender(el, type, v);
+  Donnees.repondreDefi(type, v, xp, type === 'mot' ? 'Dividende' : null);
 }
 
 

@@ -125,6 +125,7 @@
   window.Appli = {
     Ecran,
     monter,
+    rafraichir: () => rendre(),
     racine: RACINE,
     lien: (chemin) => new URL(chemin, RACINE).href,
     surRendu: (fn) => { apresRendu.push(fn); if (ecran) fn(ecran); },

@@ -21,7 +21,7 @@
     <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; flex-grow: 1">
       <sc-for list="{{segments}}" as="seg" hint-placeholder-count="8"><div style="height: 4px; border-radius: 999px; background: {{seg.color}}"></div></sc-for>
     </div>
-    <span style="font-size: 13px; font-weight: 600; color: #8D929B; font-variant-numeric: tabular-nums">{{step}}/8</span>
+    <span style="font-size: 13px; font-weight: 600; color: #8D929B; font-variant-numeric: tabular-nums">{{step}}/{{total}}</span>
   </div>
 
   <div style="position: relative; flex-grow: 1">
@@ -29,7 +29,7 @@
     <div style="position: absolute; left: 12px; right: 12px; top: 12px; bottom: 12px; border-radius: 28px; background: #2A2D33"></div>
     <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 24px; border-radius: 28px; background: #F6F4EF; color: #0A0B0D; overflow: hidden; display: flex; flex-direction: column">
 
-      <sc-if value="{{isSchema1}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{vues.partEntreprise}}" hint-placeholder-val="{{ true }}">
         <div style="height: 200px; flex-shrink: 0; background: #D9F5E5; display: flex; align-items: center; justify-content: center">
           <svg width="270" height="160" viewBox="0 0 270 160" role="img" aria-label="Une entreprise découpée en 1 000 000 de parts, dont 100 t'appartiennent">
             <defs><pattern id="sqA" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="18" height="18" rx="4" fill="#A9E8C5"/></pattern></defs>
@@ -52,7 +52,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{isQ1}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{vues.quellePart}}" hint-placeholder-val="{{ false }}">
         <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
           <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">QUESTION</span>
           <span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">Une entreprise a 1 000 actions. Tu en possèdes 10. Quelle part de l'entreprise as-tu ?</span>
@@ -67,7 +67,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{isGraph}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{vues.offreDemande}}" hint-placeholder-val="{{ false }}">
         <div style="height: 210px; flex-shrink: 0; background: #E6E2FD; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
           <svg width="100%" height="110" viewBox="0 0 310 110" preserveAspectRatio="none" role="img" aria-label="Le cours monte quand les acheteurs sont plus nombreux">
             <path d="M0 92 L30 88 L60 94 L90 80 L120 84 L150 70 L180 74 L210 54 L240 58 L270 36 L310 22 L310 110 L0 110 Z" fill="#CFC8FB"/>
@@ -86,7 +86,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{isSchema2}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{vues.deuxFacons}}" hint-placeholder-val="{{ false }}">
         <div style="height: 200px; flex-shrink: 0; background: #FCEBCB; display: flex; align-items: center; justify-content: center">
           <svg width="290" height="160" viewBox="0 0 290 160" role="img" aria-label="Schéma : ton action rapporte par la plus-value et par le dividende">
             <rect x="0" y="6" width="104" height="30" rx="15" fill="#1F9D63"/><circle cx="19" cy="21" r="9" fill="#FFFFFF"/><path d="M14 24 L18 20 L20.5 22.5 L24.5 18" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 18 H24.5 V21" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">plus-value</text>
@@ -103,7 +103,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{isQ2}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{vues.vraiFauxValeur}}" hint-placeholder-val="{{ false }}">
         <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
           <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">VRAI OU FAUX</span>
           <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">« Une fois achetée, une action ne peut que prendre de la valeur. »</span>
@@ -126,44 +126,86 @@
       <button type="button" onClick="{{next}}" style="flex-grow: 1; height: 56px; border-radius: 999px; border: 0; background: {{ctaBg}}; color: {{ctaFg}}; font-size: 16px; font-weight: 700">{{ctaLabel}}</button>
     </sc-if>
     <sc-if value="{{isLastReady}}" hint-placeholder-val="{{ false }}">
-      <a href="index.html" style="flex-grow: 1; height: 56px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">Terminer le chapitre</a>
+      <a href="index.html" onClick="{{terminer}}" style="flex-grow: 1; height: 56px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">Terminer le chapitre</a>
     </sc-if>
   </div>
 </div>
 </template>
 <script src="../commun/config.js"></script>
 <script src="../commun/moteur.js"></script>
+<script src="contenu.js"></script>
+<script src="../commun/donnees.js"></script>
 <script src="../commun/noel.js"></script>
 <script>
+// Chapitre demandé dans l'adresse (carte.html?chapitre=action), sinon le chapitre en cours
+const ET = Donnees.etapes();
+const ID = new URLSearchParams(location.search).get('chapitre') || (ET.courant && ET.courant.id);
+const CHAP = ET.liste.find((e) => e.id === ID && e.disponible) || ET.courant || ET.liste.find((e) => e.disponible);
+const CARTES = CHAP.cartes;
+const NB_QUESTIONS = CARTES.filter((c) => c.type === 'question').length;
+
 class Ecran extends Appli.Ecran {
-  constructor(p) { super(p); this.state = { i: 0, a1: null, a2: null }; }
-  opts(list, good, picked, key) {
+  constructor(p) {
+    super(p);
+    const prog = Donnees.progression(CHAP.id);
+    // On reprend là où on s'était arrêté ; un chapitre terminé se relit depuis le début
+    this.state = { i: prog.fait ? 0 : Math.min(prog.vue, CARTES.length - 1), reponses: {} };
+    this.xpDonnee = {};
+  }
+  choix(list, carte, i) {
+    const picked = this.state.reponses[i];
     return list.map((o) => {
       let bg = '#FFFFFF', border = '#E2DED5';
-      if (picked && o.id === good) { bg = '#E3F5EA'; border = '#1F9D63'; }
+      if (picked && o.id === carte.bonne) { bg = '#E3F5EA'; border = '#1F9D63'; }
       else if (picked === o.id) { bg = '#FDE8E4'; border = '#E5482B'; }
-      return { ...o, bg, border, pick: () => { if (!picked) this.setState({ [key]: o.id }); } };
+      return Object.assign({}, o, { bg, border, pick: () => {
+        if (this.state.reponses[i]) return;
+        this.xpDonnee[i] = Donnees.repondre(CHAP.id, i, o.id === carte.bonne, carte.xp);
+        this.setState({ reponses: Object.assign({}, this.state.reponses, { [i]: o.id }) });
+      } });
     });
   }
-  renderVals() {
-    const { i, a1, a2 } = this.state;
-    const step = 3 + i;
-    const segments = [];
-    for (let k = 1; k <= 8; k++) segments.push({ color: k <= step ? '#2BD67B' : '#24272D' });
-    const blocked = (i === 1 && !a1) || (i === 4 && !a2);
-    const last = i === 4;
+  // Retour d'une question : titre + couleurs (l'XP n'est affichée que si elle est gagnée cette fois-ci)
+  retour(i, bravo, rate) {
+    const carte = CARTES[i], r = this.state.reponses[i];
+    const juste = r === carte.bonne;
+    const gagne = juste && this.xpDonnee[i];
     return {
-      step, segments,
-      isSchema1: i === 0, isQ1: i === 1, isGraph: i === 2, isSchema2: i === 3, isQ2: i === 4,
-      q1opts: this.opts([{ id: 'a', letter: 'A', label: '0,1 %' }, { id: 'b', letter: 'B', label: '1 %' }, { id: 'c', letter: 'C', label: '10 %' }], 'b', a1, 'a1'),
-      q1done: !!a1, q1fbTitle: a1 === 'b' ? 'Bien vu ! +10 XP' : 'Pas tout à fait.', q1fbBg: a1 === 'b' ? '#E3F5EA' : '#FDE8E4', q1fbFg: a1 === 'b' ? '#1D4A35' : '#6B2717',
-      q2opts: this.opts([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], 'f', a2, 'a2'),
-      q2done: !!a2, q2fbTitle: a2 === 'f' ? 'Exact ! +10 XP' : 'Attention !', q2fbBg: a2 === 'f' ? '#E3F5EA' : '#FDE8E4', q2fbFg: a2 === 'f' ? '#1D4A35' : '#6B2717',
-      notLast: !last || !a2, isLastReady: last && !!a2,
+      titre: juste ? bravo + (gagne ? ' +' + carte.xp + ' XP' : '') : rate,
+      bg: juste ? '#E3F5EA' : '#FDE8E4', fg: juste ? '#1D4A35' : '#6B2717', fait: !!r
+    };
+  }
+  renderVals() {
+    const { i, reponses } = this.state;
+    const carte = CARTES[i];
+    const step = i + 1, total = CARTES.length;
+    const segments = CARTES.map((_, k) => ({ color: k < step ? '#2BD67B' : '#24272D' }));
+    const blocked = carte.type === 'question' && !reponses[i];
+    const last = i === total - 1;
+    const vues = {}; vues[carte.vue] = true;
+    const idx = (vue) => CARTES.findIndex((c) => c.vue === vue);
+    const q1 = idx('quellePart'), q2 = idx('vraiFauxValeur');
+    const f1 = q1 >= 0 ? this.retour(q1, 'Bien vu !', 'Pas tout à fait.') : {};
+    const f2 = q2 >= 0 ? this.retour(q2, 'Exact !', 'Attention !') : {};
+    return {
+      step, total, segments, vues,
+      q1opts: q1 >= 0 ? this.choix([{ id: 'a', letter: 'A', label: '0,1 %' }, { id: 'b', letter: 'B', label: '1 %' }, { id: 'c', letter: 'C', label: '10 %' }], CARTES[q1], q1) : [],
+      q1done: f1.fait, q1fbTitle: f1.titre, q1fbBg: f1.bg, q1fbFg: f1.fg,
+      q2opts: q2 >= 0 ? this.choix([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], CARTES[q2], q2) : [],
+      q2done: f2.fait, q2fbTitle: f2.titre, q2fbBg: f2.bg, q2fbFg: f2.fg,
+      notLast: !last || blocked, isLastReady: last && !blocked,
       ctaLabel: blocked ? 'Réponds pour continuer' : 'Continuer',
       ctaBg: blocked ? '#1C1F24' : '#2BD67B', ctaFg: blocked ? '#5E636C' : '#04200F',
-      next: () => { if (!blocked && i < 4) this.setState({ i: i + 1 }); },
-      prev: () => this.setState({ i: Math.max(0, i - 1) })
+      next: () => {
+        if (blocked || last) return;
+        Donnees.carteLue(CHAP.id, i);
+        this.setState({ i: i + 1 });
+      },
+      prev: () => this.setState({ i: Math.max(0, i - 1) }),
+      terminer: () => {
+        Donnees.carteLue(CHAP.id, i);
+        Donnees.terminerChapitre(CHAP.id, NB_QUESTIONS);
+      }
     };
   }
 }

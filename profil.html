@@ -21,68 +21,55 @@
   <div style="padding: 38px 20px 0; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">
     <div style="display: flex; align-items: center; justify-content: space-between">
       <span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -0.02em">Profil</span>
-      <a href="#" style="height: 36px; padding: 0 12px; border-radius: 999px; background: #14161A; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #F5A524">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g class="cocoa"><path class="steam" d="M9 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path class="steam s2" d="M13.4 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path d="M17.2 11 h1.4 a2.7 2.7 0 0 1 0 5.4 h-1.4" fill="none" stroke="#F5A524" stroke-width="1.9"/><path d="M4.4 9 h13.2 v8.4 a4.1 4.1 0 0 1 -4.1 4.1 h-5 a4.1 4.1 0 0 1 -4.1 -4.1 Z" fill="#F5A524"/><path d="M4.4 12.6 h13.2" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/><circle cx="8" cy="16.2" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="11.5" cy="18.4" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="14.6" cy="15.6" r="0.75" fill="#FFFFFF" opacity="0.55"/><ellipse cx="11" cy="9" rx="6.6" ry="1.7" fill="#6B3A1F"/><rect x="6.6" y="6.4" width="3.2" height="2.7" rx="0.8" fill="#FFFFFF"/><rect x="10.4" y="6" width="3.2" height="2.7" rx="0.8" fill="#FFD3E1"/><rect x="13.2" y="7" width="2.6" height="2.3" rx="0.7" fill="#FFFFFF"/></g></svg>4 jours
+      <a href="serie.html" aria-label="Ma série : {{serieTexte}}" style="height: 36px; padding: 0 12px; border-radius: 999px; background: #14161A; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: {{serieCouleur}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g class="cocoa"><path class="steam" d="M9 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path class="steam s2" d="M13.4 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path d="M17.2 11 h1.4 a2.7 2.7 0 0 1 0 5.4 h-1.4" fill="none" stroke="{{serieCouleur}}" stroke-width="1.9"/><path d="M4.4 9 h13.2 v8.4 a4.1 4.1 0 0 1 -4.1 4.1 h-5 a4.1 4.1 0 0 1 -4.1 -4.1 Z" fill="{{serieCouleur}}"/><path d="M4.4 12.6 h13.2" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/><circle cx="8" cy="16.2" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="11.5" cy="18.4" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="14.6" cy="15.6" r="0.75" fill="#FFFFFF" opacity="0.55"/><ellipse cx="11" cy="9" rx="6.6" ry="1.7" fill="#6B3A1F"/><rect x="6.6" y="6.4" width="3.2" height="2.7" rx="0.8" fill="#FFFFFF"/><rect x="10.4" y="6" width="3.2" height="2.7" rx="0.8" fill="#FFD3E1"/><rect x="13.2" y="7" width="2.6" height="2.3" rx="0.7" fill="#FFFFFF"/></g></svg>{{serieTexte}}
       </a>
     </div>
 
     <button type="button" onClick="{{openLevels}}" aria-label="Voir ma progression de niveau" style="background: #14161A; border-radius: 22px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; border: 0; width: 100%; text-align: left; font-family: inherit; cursor: pointer; color: #F2F3F5">
-      <span style="width: 56px; height: 56px; border-radius: 18px; background: #2BD67B; color: #04200F; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 800">M</span>
+      <span style="width: 56px; height: 56px; border-radius: 18px; background: #2BD67B; color: #04200F; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 800">{{initiale}}</span>
       <span style="display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
-        <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800">Maximilien</span><span style="font-size: 12px; color: #8D929B">240 / 300 XP</span></span>
-        <span style="font-size: 12px; font-weight: 600; color: #2BD67B">Niveau 3 · Apprenti investisseur</span>
-        <span style="height: 6px; border-radius: 999px; background: #24272D"><span style="display: block; width: 80%; height: 6px; border-radius: 999px; background: #2BD67B"></span></span>
+        <span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 800">{{prenom}}</span><span style="font-size: 12px; color: #8D929B">{{xpTexte}}</span></span>
+        <span style="font-size: 12px; font-weight: 600; color: #2BD67B">{{niveauTexte}}</span>
+        <span style="height: 6px; border-radius: 999px; background: #24272D"><span style="display: block; width: {{niveauPct}}%; height: 6px; border-radius: 999px; background: #2BD67B"></span></span>
       </span>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8D929B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex-shrink: 0"><path d="M9 6l6 6-6 6"/></svg></button>
 
     <div style="display: flex; justify-content: space-between; align-items: baseline">
       <span style="font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 700">Médailles</span>
-      <span style="font-size: 13px; color: #8D929B">3 gagnées sur 12</span>
+      <span style="font-size: 13px; color: #8D929B">{{medaillesTexte}}</span>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{medailles}}" as="m">
       <div style="background: #14161A; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
-        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="#17A75B"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="#0F7A43"/><circle cx="32" cy="30" r="26" fill="#17A75B"/><circle cx="32" cy="30" r="20" fill="#2BD67B"/><path d="M23 39 L40 22 M31 22 H40 V31" fill="none" stroke="#04200F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span style="font-size: 12px; font-weight: 700">Premier pas</span><span style="font-size: 11px; color: #8D929B">1re carte lue</span>
+        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="{{m.ruban1}}"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="{{m.ruban2}}"/><circle cx="32" cy="30" r="26" fill="{{m.bord}}"/><circle cx="32" cy="30" r="20" fill="{{m.disque}}"/>
+          <sc-if value="{{m.premier}}"><path d="M23 39 L40 22 M31 22 H40 V31" fill="none" stroke="{{m.glyphe}}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></sc-if>
+          <sc-if value="{{m.tasse}}"><g transform="translate(20 17)" opacity="{{m.opacite}}"><g class="cocoa"><path class="steam" d="M9 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path class="steam s2" d="M13.4 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path d="M17.2 11 h1.4 a2.7 2.7 0 0 1 0 5.4 h-1.4" fill="none" stroke="{{m.glyphe}}" stroke-width="1.9"/><path d="M4.4 9 h13.2 v8.4 a4.1 4.1 0 0 1 -4.1 4.1 h-5 a4.1 4.1 0 0 1 -4.1 -4.1 Z" fill="{{m.glyphe}}"/><path d="M4.4 12.6 h13.2" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/><circle cx="8" cy="16.2" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="11.5" cy="18.4" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="14.6" cy="15.6" r="0.75" fill="#FFFFFF" opacity="0.55"/><ellipse cx="11" cy="9" rx="6.6" ry="1.7" fill="#6B3A1F"/><rect x="6.6" y="6.4" width="3.2" height="2.7" rx="0.8" fill="#FFFFFF"/><rect x="10.4" y="6" width="3.2" height="2.7" rx="0.8" fill="#FFD3E1"/><rect x="13.2" y="7" width="2.6" height="2.3" rx="0.7" fill="#FFFFFF"/></g></g></sc-if>
+          <sc-if value="{{m.etoile}}"><path d="M32 17 l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2-8.3-4.6-8.3 4.6 1.8-9.2-6.8-6.4 9.3-1.2z" fill="{{m.glyphe}}"/></sc-if>
+          <sc-if value="{{m.diplome}}"><path d="M22 26 L32 20 L42 26 L32 32 Z M26 29 V35 C 29 38, 35 38, 38 35 V29" fill="none" stroke="{{m.glyphe}}" stroke-width="2.6" stroke-linejoin="round"/></sc-if>
+          <sc-if value="{{m.livre}}"><path d="M24 22 H36 A4 4 0 0 1 40 26 V40 H28 A4 4 0 0 1 24 36 Z M28 28 H35 M28 33 H35" fill="none" stroke="{{m.glyphe}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></sc-if>
+        </svg>
+        <span style="font-size: 12px; font-weight: 700; color: {{m.couleurNom}}">{{m.nom}}</span>
+        <sc-if value="{{m.gagnee}}"><span style="font-size: 11px; color: #8D929B">{{m.desc}}</span></sc-if>
+        <sc-if value="{{m.enCours}}"><span style="width: 70%; height: 4px; border-radius: 999px; background: #24272D"><span style="display: block; width: {{m.pct}}%; height: 4px; border-radius: 999px; background: {{m.barre}}"></span></span><span style="font-size: 11px; color: #8D929B">{{m.val}} / {{m.max}} {{m.unite}}</span></sc-if>
       </div>
-      <div style="background: #14161A; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
-        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="#D98A0B"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="#A86A06"/><circle cx="32" cy="30" r="26" fill="#D98A0B"/><circle cx="32" cy="30" r="20" fill="#F5A524"/><g transform="translate(20 17)"><g class="cocoa"><path class="steam" d="M9 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path class="steam s2" d="M13.4 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path d="M17.2 11 h1.4 a2.7 2.7 0 0 1 0 5.4 h-1.4" fill="none" stroke="#FFF1D6" stroke-width="1.9"/><path d="M4.4 9 h13.2 v8.4 a4.1 4.1 0 0 1 -4.1 4.1 h-5 a4.1 4.1 0 0 1 -4.1 -4.1 Z" fill="#FFF1D6"/><path d="M4.4 12.6 h13.2" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/><circle cx="8" cy="16.2" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="11.5" cy="18.4" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="14.6" cy="15.6" r="0.75" fill="#FFFFFF" opacity="0.55"/><ellipse cx="11" cy="9" rx="6.6" ry="1.7" fill="#6B3A1F"/><rect x="6.6" y="6.4" width="3.2" height="2.7" rx="0.8" fill="#FFFFFF"/><rect x="10.4" y="6" width="3.2" height="2.7" rx="0.8" fill="#FFD3E1"/><rect x="13.2" y="7" width="2.6" height="2.3" rx="0.7" fill="#FFFFFF"/></g></g></svg>
-        <span style="font-size: 12px; font-weight: 700">Série de 3</span><span style="font-size: 11px; color: #8D929B">3 jours d'affilée</span>
-      </div>
-      <div style="background: #14161A; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
-        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="#6E5DE8"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="#4C3CC4"/><circle cx="32" cy="30" r="26" fill="#6E5DE8"/><circle cx="32" cy="30" r="20" fill="#8B7CF6"/><path d="M32 17 l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2-8.3-4.6-8.3 4.6 1.8-9.2-6.8-6.4 9.3-1.2z" fill="#FFD24A"/></svg>
-        <span style="font-size: 12px; font-weight: 700">Sans faute</span><span style="font-size: 11px; color: #8D929B">Quiz à 100 %</span>
-      </div>
-      <div style="background: #14161A; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
-        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="#24272D"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="#1C1F24"/><circle cx="32" cy="30" r="26" fill="#2A2D33"/><circle cx="32" cy="30" r="20" fill="#1C1F24"/><g transform="translate(20 17)" opacity="0.5"><g class="cocoa"><path class="steam" d="M9 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path class="steam s2" d="M13.4 5.6 c-1.3 -1.2 1.3 -2.1 0 -3.5" fill="none" stroke="#E8EDF3" stroke-width="1.2" stroke-linecap="round"/><path d="M17.2 11 h1.4 a2.7 2.7 0 0 1 0 5.4 h-1.4" fill="none" stroke="#FF5A3C" stroke-width="1.9"/><path d="M4.4 9 h13.2 v8.4 a4.1 4.1 0 0 1 -4.1 4.1 h-5 a4.1 4.1 0 0 1 -4.1 -4.1 Z" fill="#FF5A3C"/><path d="M4.4 12.6 h13.2" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/><circle cx="8" cy="16.2" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="11.5" cy="18.4" r="0.75" fill="#FFFFFF" opacity="0.55"/><circle cx="14.6" cy="15.6" r="0.75" fill="#FFFFFF" opacity="0.55"/><ellipse cx="11" cy="9" rx="6.6" ry="1.7" fill="#6B3A1F"/><rect x="6.6" y="6.4" width="3.2" height="2.7" rx="0.8" fill="#FFFFFF"/><rect x="10.4" y="6" width="3.2" height="2.7" rx="0.8" fill="#FFD3E1"/><rect x="13.2" y="7" width="2.6" height="2.3" rx="0.7" fill="#FFFFFF"/></g></g></svg>
-        <span style="font-size: 12px; font-weight: 700; color: #A9AEB6">Chocolat fumant</span>
-        <span style="width: 70%; height: 4px; border-radius: 999px; background: #24272D"><span style="display: block; width: 57%; height: 4px; border-radius: 999px; background: #FF5A3C"></span></span><span style="font-size: 11px; color: #8D929B">4 / 7 jours</span>
-      </div>
-      <div style="background: #14161A; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
-        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="#24272D"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="#1C1F24"/><circle cx="32" cy="30" r="26" fill="#2A2D33"/><circle cx="32" cy="30" r="20" fill="#1C1F24"/><path d="M22 26 L32 20 L42 26 L32 32 Z M26 29 V35 C 29 38, 35 38, 38 35 V29" fill="none" stroke="#5E636C" stroke-width="2.6" stroke-linejoin="round"/></svg>
-        <span style="font-size: 12px; font-weight: 700; color: #A9AEB6">Diplômé niv. 1</span>
-        <span style="width: 70%; height: 4px; border-radius: 999px; background: #24272D"><span style="display: block; width: 40%; height: 4px; border-radius: 999px; background: #2BD67B"></span></span><span style="font-size: 11px; color: #8D929B">2 / 5 chapitres</span>
-      </div>
-      <div style="background: #14161A; border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
-        <svg width="56" height="64" viewBox="0 0 64 72" aria-hidden="true"><path d="M22 46 L16 70 L25 65 L31 70 L34 50 Z" fill="#24272D"/><path d="M42 46 L48 70 L39 65 L33 70 L30 50 Z" fill="#1C1F24"/><circle cx="32" cy="30" r="26" fill="#2A2D33"/><circle cx="32" cy="30" r="20" fill="#1C1F24"/><path d="M24 22 H36 A4 4 0 0 1 40 26 V40 H28 A4 4 0 0 1 24 36 Z M28 28 H35 M28 33 H35" fill="none" stroke="#5E636C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span style="font-size: 12px; font-weight: 700; color: #A9AEB6">Grand lecteur</span>
-        <span style="width: 70%; height: 4px; border-radius: 999px; background: #24272D"><span style="display: block; width: 32%; height: 4px; border-radius: 999px; background: #4C8DFF"></span></span><span style="font-size: 11px; color: #8D929B">16 / 50 cartes</span>
-      </div>
+      </sc-for>
     </div>
 
     <div style="background: #14161A; border-radius: 20px; display: flex; flex-direction: column">
-      <a href="#" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-bottom: 1px solid #1C1F24; font-size: 15px">
+      <a href="#" onClick="{{changerObjectif}}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-bottom: 1px solid #1C1F24; font-size: 15px">
         <span style="width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="22" r="15" fill="#FF5A3C"/><circle cx="18" cy="22" r="10.5" fill="#FFF7EC"/><circle cx="18" cy="22" r="6" fill="#FF5A3C"/><circle cx="18" cy="22" r="2.4" fill="#FFF7EC"/><path d="M18 22 L33 7" stroke="#F2F3F5" stroke-width="2.6" stroke-linecap="round"/><path d="M29 4 L36 4 L36 11" fill="none" stroke="#2BD67B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span style="flex-grow: 1">Objectif quotidien</span><span style="color: #8D929B">5 min</span>
+        <span style="flex-grow: 1">Objectif quotidien</span><span style="color: #8D929B">{{objectif}} min</span>
       </a>
-      <a href="#" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-bottom: 1px solid #1C1F24; font-size: 15px">
+      <a href="#" onClick="{{changerRappel}}" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-bottom: 1px solid #1C1F24; font-size: 15px">
         <span style="width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="#FFB020"/><circle cx="31" cy="9" r="5.5" fill="#FFB020"/><path d="M12 34 L8 38 M28 34 L32 38" stroke="#C73E26" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="14" fill="#FF5A3C"/><circle cx="20" cy="22" r="10.5" fill="#FFF7EC"/><path d="M20 22 V15 M20 22 L25 25" stroke="#1B1340" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="22" r="1.8" fill="#1B1340"/></svg></span>
-        <span style="flex-grow: 1">Rappel du jour</span><span style="color: #8D929B">19 h 00</span>
+        <span style="flex-grow: 1">Rappel du jour</span><span style="color: #8D929B">{{rappel}}</span>
       </a>
-      <a href="#" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-bottom: 1px solid #1C1F24; font-size: 15px">
+      <a style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; border-bottom: 1px solid #1C1F24; font-size: 15px">
         <span style="width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="5" width="18" height="25" rx="3" fill="#8B7CF6" transform="rotate(12 23 17)"/><rect x="8" y="9" width="19" height="26" rx="3" fill="#FFC93C"/><path d="M12 16h11M12 21h11M12 26h7" stroke="#7A5200" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span style="flex-grow: 1">Fiches enregistrées</span><span style="color: #8D929B">6</span>
+        <span style="flex-grow: 1">Fiches enregistrées</span><span style="color: #8D929B">{{nbFiches}}</span>
       </a>
-      <a href="#" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; font-size: 15px">
+      <a style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; font-size: 15px">
         <span style="width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M24 6 A15 15 0 1 0 34 28 A11.5 11.5 0 1 1 24 6 Z" fill="#FFD24A"/><circle cx="31" cy="10" r="2" fill="#CFE0FF"/><circle cx="35" cy="17" r="1.4" fill="#CFE0FF"/></svg></span>
         <span style="flex-grow: 1">Thème</span><span style="color: #8D929B">Sombre</span>
       </a>
@@ -104,8 +91,8 @@
         <button type="button" onClick="{{closeLevels}}" aria-label="Fermer" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #F2F3F5; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
-        <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>Prochain : Investisseur</span><span style="color: #8D929B">240 / 300 XP</span></span>
-        <span style="height: 8px; border-radius: 999px; background: #24272D"><span style="display: block; width: 80%; height: 8px; border-radius: 999px; background: #2BD67B"></span></span>
+        <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>{{prochainTexte}}</span><span style="color: #8D929B">{{xpTexte}}</span></span>
+        <span style="height: 8px; border-radius: 999px; background: #24272D"><span style="display: block; width: {{niveauPct}}%; height: 8px; border-radius: 999px; background: #2BD67B"></span></span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 4px">
         <sc-for list="{{levels}}" as="l" hint-placeholder-count="10">
@@ -126,29 +113,70 @@
 </template>
 <script src="commun/config.js"></script>
 <script src="commun/moteur.js"></script>
+<script src="apprendre/contenu.js"></script>
+<script src="commun/donnees.js"></script>
 <script src="commun/noel.js"></script>
 <script>
+// Couleurs des médailles : gagnée / pas encore gagnée
+const MEDAILLE_STYLE = {
+  premier: { couleurs: ['#17A75B', '#0F7A43', '#17A75B', '#2BD67B'], glyphe: '#04200F', barre: '#2BD67B', forme: 'premier' },
+  serie3: { couleurs: ['#D98A0B', '#A86A06', '#D98A0B', '#F5A524'], glyphe: '#FFF1D6', barre: '#F5A524', forme: 'tasse' },
+  sansfaute: { couleurs: ['#6E5DE8', '#4C3CC4', '#6E5DE8', '#8B7CF6'], glyphe: '#FFD24A', barre: '#8B7CF6', forme: 'etoile' },
+  fumant: { couleurs: ['#D9452A', '#A8301B', '#D9452A', '#FF5A3C'], glyphe: '#FFE3D8', barre: '#FF5A3C', forme: 'tasse', teinte: '#FF5A3C' },
+  diplome: { couleurs: ['#C99A1E', '#9A7412', '#C99A1E', '#F5C451'], glyphe: '#2A1A00', barre: '#2BD67B', forme: 'diplome' },
+  lecteur: { couleurs: ['#2F6FE0', '#2257B8', '#2F6FE0', '#4C8DFF'], glyphe: '#04173D', barre: '#4C8DFF', forme: 'livre' }
+};
+const MEDAILLE_GRISE = ['#24272D', '#1C1F24', '#2A2D33', '#1C1F24'];
+const OBJECTIFS = [5, 10, 15, 20];
+const RAPPELS = ['8 h 00', '12 h 30', '19 h 00', '21 h 00'];
+
 class Ecran extends Appli.Ecran {
   constructor(p) { super(p); this.state = { open: false }; }
   renderVals() {
-    const xp = 240;
-    const L = [{"n": 1, "t": "Curieux", "xp": 0, "perk": ""}, {"n": 2, "t": "Épargnant", "xp": 100, "perk": ""}, {"n": 3, "t": "Apprenti investisseur", "xp": 200, "perk": ""}, {"n": 4, "t": "Investisseur", "xp": 300, "perk": "Débloque la Simulation"}, {"n": 5, "t": "Analyste", "xp": 500, "perk": ""}, {"n": 6, "t": "Trader", "xp": 800, "perk": "Débloque les Entretiens"}, {"n": 7, "t": "Gérant de portefeuille", "xp": 1200, "perk": ""}, {"n": 8, "t": "Banquier d'affaires", "xp": 1800, "perk": ""}, {"n": 9, "t": "Stratège", "xp": 2500, "perk": ""}, {"n": 10, "t": "Légende de la Bourse", "xp": 3500, "perk": "Tasse dorée sur ton profil"}];
-    let cur = 0;
-    L.forEach((l, k) => { if (xp >= l.xp) cur = k; });
-    const levels = L.map((l, k) => {
+    const xp = Donnees.xp();
+    const niv = Donnees.niveau();
+    const cur = niv.index;
+    const levels = Donnees.NIVEAUX.map((l, k) => {
       const done = k < cur, now = k === cur;
-      return {
-        ...l, perk: l.perk, hasPerk: !!l.perk,
+      return Object.assign({}, l, {
+        hasPerk: !!l.perk,
         status: done ? 'Atteint' : now ? 'Tu es ici' : l.xp + ' XP',
-        statusColor: done ? '#2BD67B' : now ? (('A' === 'B') ? '#FFFFFF' : '#2BD67B') : '#8D929B',
+        statusColor: done ? '#2BD67B' : now ? '#2BD67B' : '#8D929B',
         bg: now ? '#0F2A1B' : '#14161A',
-        fg: now && 'A' === 'B' ? '#FFFFFF' : (k > cur ? '#8D929B' : 'inherit'),
-        dotBg: done ? '#2BD67B' : now ? ('A' === 'B' ? '#FFC93C' : '#2BD67B') : 'transparent',
-        dotFg: done || now ? ('A' === 'B' && now ? '#1B1340' : '#04200F') : '#5E636C',
+        fg: k > cur ? '#8D929B' : 'inherit',
+        dotBg: done || now ? '#2BD67B' : 'transparent',
+        dotFg: done || now ? '#04200F' : '#5E636C',
         dotBorder: done || now ? 'transparent' : '#5E636C'
-      };
+      });
     });
+    const medailles = Donnees.medailles().map((m) => {
+      const st = MEDAILLE_STYLE[m.id];
+      const c = m.gagnee ? st.couleurs : MEDAILLE_GRISE;
+      const glyphe = m.gagnee ? st.glyphe : (st.teinte || '#5E636C');
+      return Object.assign({}, m, {
+        ruban1: c[0], ruban2: c[1], bord: c[2], disque: c[3], glyphe,
+        opacite: m.gagnee ? 1 : (st.teinte ? 0.5 : 0.6),
+        premier: st.forme === 'premier', tasse: st.forme === 'tasse', etoile: st.forme === 'etoile', diplome: st.forme === 'diplome', livre: st.forme === 'livre',
+        couleurNom: m.gagnee ? '#F2F3F5' : '#A9AEB6',
+        enCours: !m.gagnee, pct: Math.round(m.val / m.max * 100), barre: st.barre
+      });
+    });
+    const gagnees = medailles.filter((m) => m.gagnee).length;
+    const serie = Donnees.serie();
+    const r = Donnees.reglages();
+    const suivantDans = (liste, v) => liste[(liste.indexOf(v) + 1) % liste.length];
     return {
+      prenom: Donnees.prenom(), initiale: Donnees.prenom().charAt(0).toUpperCase(),
+      xpTexte: niv.suivant ? xp + ' / ' + niv.suivant.xp + ' XP' : xp + ' XP',
+      niveauTexte: 'Niveau ' + niv.actuel.n + ' · ' + niv.actuel.t,
+      niveauPct: Math.round(niv.part * 100),
+      prochainTexte: niv.suivant ? 'Prochain : ' + niv.suivant.t : 'Niveau maximum atteint',
+      serieTexte: serie + (serie > 1 ? ' jours' : ' jour'),
+      serieCouleur: Donnees.PALIERS[Donnees.palier(serie)].color,
+      medailles, medaillesTexte: gagnees + (gagnees > 1 ? ' gagnées' : ' gagnée') + ' sur ' + medailles.length,
+      objectif: r.objectif, rappel: r.rappel, nbFiches: Donnees.fiches().length,
+      changerObjectif: (e) => { e.preventDefault(); Donnees.regler('objectif', suivantDans(OBJECTIFS, r.objectif)); },
+      changerRappel: (e) => { e.preventDefault(); Donnees.regler('rappel', suivantDans(RAPPELS, r.rappel)); },
       levels, levelsOpen: this.state.open,
       openLevels: () => this.setState({ open: true }),
       closeLevels: () => this.setState({ open: false })

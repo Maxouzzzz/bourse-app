@@ -48,14 +48,16 @@ profil.html         Profil, médailles, niveaux                    (commun)
 serie.html          Série de jours (tasses de chocolat / flammes)  (commun)
 commun/             Partagé par toutes les pages — prévenir avant de modifier
   style.css         Couleurs (variables CSS), typo, cadre du téléphone, petits composants
-  config.js         Réglages : saison de Noël, intro, défi du jour, utilisateur de démo
+  config.js         Réglages : saison de Noël, intro, défi du jour, données de démo, prénom
+  donnees.js        Données de l'utilisateur (XP, série, progression, médailles…) dans le navigateur
   moteur.js         Moteur de rendu des écrans + mise à l'échelle
   noel.css/.js      Neige, guirlande, tasses de chocolat (activables/désactivables)
   intro.css/.js     Animations d'ouverture (accueil uniquement)
   defi.css/.js      « Le défi du jour » (accueil uniquement)
 apprendre/          Menu Apprendre
+  contenu.js        Niveaux, chapitres et cartes (lu aussi par l'accueil et le profil)
   index.html        Parcours (étapes du niveau)
-  carte.html        Cartes de cours (schémas, QCM, graphiques, vrai/faux)
+  carte.html        Cartes d'un chapitre : carte.html?chapitre=action
 simulation/         Menu Simulation — index.html est une page de départ à remplacer
 entretien/          Menu Entretien  — index.html est une page de départ à remplacer
 .nojekyll           Indique à GitHub Pages de servir les fichiers tels quels
@@ -130,6 +132,38 @@ Ce n'est pas obligatoire : une page d'un menu peut aussi être écrite en HTML/J
 **Couleurs** : utiliser les variables de `commun/style.css` (`var(--vert)`, `var(--rouge)`, `var(--surface)`…). Vert = hausse / action principale, rouge = baisse / erreur, fond très sombre.
 
 **Barre d'onglets** : copier le `<nav>` d'une page existante (par exemple `simulation/index.html`) et adapter les chemins relatifs et l'onglet actif (couleur `#2BD67B`, `font-weight: 600`).
+
+---
+
+## Données de l'utilisateur (`commun/donnees.js`)
+
+Pas de serveur : tout est enregistré dans le navigateur (`localStorage`, clé `bourse-donnees`). Chaque appareil a donc ses propres données. Les pages chargent `commun/donnees.js` après `moteur.js` (et `apprendre/contenu.js` avant lui quand elles ont besoin du parcours) ; toute écriture enregistre et redessine l'écran.
+
+| Lire | Écrire |
+|---|---|
+| `Donnees.xp()`, `Donnees.niveau()` (niveau actuel, suivant, part 0–1) | `Donnees.gagnerXP(10)` |
+| `Donnees.serie()`, `Donnees.record()`, `Donnees.gels()`, `Donnees.palier()` | `Donnees.carteLue(idChapitre, index)` |
+| `Donnees.indice(7)` (indice XP jour par jour : ouverture / clôture) | `Donnees.repondre(idChapitre, index, juste, xp)` |
+| `Donnees.etapes()` (chapitres avec leur état : fait, en cours, verrouillé) | `Donnees.terminerChapitre(idChapitre, nbQuestions)` |
+| `Donnees.medailles()`, `Donnees.fiches()`, `Donnees.reglages()` | `Donnees.regler('objectif', 10)` |
+| `Donnees.defiDuJour()` | `Donnees.repondreDefi(type, reponse, xp, fiche)` |
+
+Règles actuelles :
+- **XP** : +10 par bonne réponse à une question de carte (une seule fois par question), +5 ou +10 pour le défi du jour.
+- **Indice XP** (graphique de l'accueil) : monte de l'XP gagnée dans la journée, baisse de 3 % pour un jour passé sans activité, d'où les bougies rouges.
+- **Série** : un jour compte s'il y a eu une activité (carte lue, question, défi). Un jour manqué est couvert automatiquement par un **gel** s'il en reste ; on gagne un gel tous les 7 jours de série (2 au maximum).
+- **Niveaux** (profil) : seuils d'XP de `Donnees.NIVEAUX`. **Médailles** : calculées par `Donnees.medailles()`.
+- **Défi du jour** : un par jour (mot du jour → révision → actualité en alternance), ouvert automatiquement à la première visite de la journée tant qu'il n'est pas fait ; le point vert du calendrier disparaît une fois fait. Le mot du jour s'ajoute aux fiches.
+
+Au premier lancement, l'appli démarre avec des **données de démonstration** identiques aux maquettes (240 XP, 4 jours de série, chapitres 1 et 2 faits). Pour repartir à zéro : `donneesDemo: false` dans `commun/config.js`, ou ajouter `?reinitialiser=vide` à l'adresse d'une page (`?reinitialiser` tout court remet la démo).
+
+Pour une nouvelle fonction (par exemple un portefeuille pour la Simulation), mieux vaut garder ses données dans son dossier (`simulation/donnees.js`, clé `localStorage` à part) que modifier `commun/donnees.js`. Si l'XP doit bouger, utiliser `Donnees.gagnerXP()`.
+
+---
+
+## Contenu du parcours (`apprendre/contenu.js`)
+
+Les niveaux, chapitres et cartes sont décrits dans `apprendre/contenu.js`. Un chapitre sans `cartes` est affiché « bientôt » et verrouillé ; dès qu'on lui ajoute des cartes, il devient jouable dans l'ordre du parcours. Pour l'instant seul le chapitre « Qu'est-ce qu'une action ? » a ses cartes (celles des maquettes). Chaque carte a une `vue` qui correspond à un bloc `<sc-if value="{{ vues.<vue> }}">` de `apprendre/carte.html`.
 
 ---
 

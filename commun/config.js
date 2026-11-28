@@ -17,6 +17,10 @@ window.CONFIG = {
   //   'alternance' (mot du jour → révision → actualité) | 'mot' | 'revision' | 'actu' | 'aucun'
   defi: 'alternance',
 
-  // Utilisateur de démonstration (en attendant de vraies données)
-  utilisateur: { prenom: 'Maximilien', xp: 240, serie: 4 }
+  // Premier lancement : true = données de démonstration (comme les maquettes),
+  // false = on part de zéro. Pour repartir de zéro sur un appareil : ajouter ?reinitialiser=vide à l'adresse.
+  donneesDemo: true,
+
+  // Prénom affiché sur le profil
+  utilisateur: { prenom: 'Maximilien' }
 };
