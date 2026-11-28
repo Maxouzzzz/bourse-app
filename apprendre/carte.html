@@ -2,26 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A0B0D">
-<title>Apprendre · Carte de cours · Bourse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Cartes de cours · Apprendre · Bourse</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap">
+<link rel="stylesheet" href="../commun/couleurs.css">
 <link rel="stylesheet" href="../commun/style.css">
-<link rel="stylesheet" href="../commun/noel.css">
-<style>
-
-</style>
 </head>
-<body>
-<template id="ecran">
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; font-family: Inter, system-ui, sans-serif; color: #F2F3F5; display: flex; flex-direction: column; padding: 38px 20px 28px; gap: 16px">
+<body data-racine="../" data-ecran="Carte">
+<script src="../commun/navigation.js"></script>
+<!-- Menu Apprendre : cartes de cours : un modèle par version (V1 = A, V2 = B, V3 = C) -->
+<template id="tpl-V1Carte">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; font-family: Inter, system-ui, sans-serif; color: #F2F3F5; display: flex; flex-direction: column; padding: 20px 20px 28px; gap: 16px">
   <div style="display: flex; align-items: center; gap: 12px">
-    <a href="../index.html" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 999px; background: #14161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <a href="V1Accueil.dc.html" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 999px; background: #14161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
     <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; flex-grow: 1">
       <sc-for list="{{segments}}" as="seg" hint-placeholder-count="8"><div style="height: 4px; border-radius: 999px; background: {{seg.color}}"></div></sc-for>
     </div>
-    <span style="font-size: 13px; font-weight: 600; color: #8D929B; font-variant-numeric: tabular-nums">{{step}}/{{total}}</span>
+    <span style="font-size: 13px; font-weight: 600; color: #8D929B; font-variant-numeric: tabular-nums">{{step}}/8</span>
   </div>
 
   <div style="position: relative; flex-grow: 1">
@@ -29,7 +29,7 @@
     <div style="position: absolute; left: 12px; right: 12px; top: 12px; bottom: 12px; border-radius: 28px; background: #2A2D33"></div>
     <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 24px; border-radius: 28px; background: #F6F4EF; color: #0A0B0D; overflow: hidden; display: flex; flex-direction: column">
 
-      <sc-if value="{{vues.partEntreprise}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{isSchema1}}" hint-placeholder-val="{{ true }}">
         <div style="height: 200px; flex-shrink: 0; background: #D9F5E5; display: flex; align-items: center; justify-content: center">
           <svg width="270" height="160" viewBox="0 0 270 160" role="img" aria-label="Une entreprise découpée en 1 000 000 de parts, dont 100 t'appartiennent">
             <defs><pattern id="sqA" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="18" height="18" rx="4" fill="#A9E8C5"/></pattern></defs>
@@ -52,7 +52,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{vues.quellePart}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{isQ1}}" hint-placeholder-val="{{ false }}">
         <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
           <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">QUESTION</span>
           <span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">Une entreprise a 1 000 actions. Tu en possèdes 10. Quelle part de l'entreprise as-tu ?</span>
@@ -67,7 +67,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{vues.offreDemande}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{isGraph}}" hint-placeholder-val="{{ false }}">
         <div style="height: 210px; flex-shrink: 0; background: #E6E2FD; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
           <svg width="100%" height="110" viewBox="0 0 310 110" preserveAspectRatio="none" role="img" aria-label="Le cours monte quand les acheteurs sont plus nombreux">
             <path d="M0 92 L30 88 L60 94 L90 80 L120 84 L150 70 L180 74 L210 54 L240 58 L270 36 L310 22 L310 110 L0 110 Z" fill="#CFC8FB"/>
@@ -86,7 +86,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{vues.deuxFacons}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{isSchema2}}" hint-placeholder-val="{{ false }}">
         <div style="height: 200px; flex-shrink: 0; background: #FCEBCB; display: flex; align-items: center; justify-content: center">
           <svg width="290" height="160" viewBox="0 0 290 160" role="img" aria-label="Schéma : ton action rapporte par la plus-value et par le dividende">
             <rect x="0" y="6" width="104" height="30" rx="15" fill="#1F9D63"/><circle cx="19" cy="21" r="9" fill="#FFFFFF"/><path d="M14 24 L18 20 L20.5 22.5 L24.5 18" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 18 H24.5 V21" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">plus-value</text>
@@ -103,7 +103,7 @@
         </div>
       </sc-if>
 
-      <sc-if value="{{vues.vraiFauxValeur}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{isQ2}}" hint-placeholder-val="{{ false }}">
         <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
           <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">VRAI OU FAUX</span>
           <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">« Une fois achetée, une action ne peut que prendre de la valeur. »</span>
@@ -126,91 +126,321 @@
       <button type="button" onClick="{{next}}" style="flex-grow: 1; height: 56px; border-radius: 999px; border: 0; background: {{ctaBg}}; color: {{ctaFg}}; font-size: 16px; font-weight: 700">{{ctaLabel}}</button>
     </sc-if>
     <sc-if value="{{isLastReady}}" hint-placeholder-val="{{ false }}">
-      <a href="index.html" onClick="{{terminer}}" style="flex-grow: 1; height: 56px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">Terminer le chapitre</a>
+      <a href="V1Parcours.dc.html" style="flex-grow: 1; height: 56px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">Terminer le chapitre</a>
     </sc-if>
   </div>
 </div>
 </template>
-<script src="../commun/config.js"></script>
-<script src="../commun/moteur.js"></script>
-<script src="contenu.js"></script>
-<script src="../commun/donnees.js"></script>
-<script src="../commun/noel.js"></script>
-<script>
-// Chapitre demandé dans l'adresse (carte.html?chapitre=action), sinon le chapitre en cours
-const ET = Donnees.etapes();
-const ID = new URLSearchParams(location.search).get('chapitre') || (ET.courant && ET.courant.id);
-const CHAP = ET.liste.find((e) => e.id === ID && e.disponible) || ET.courant || ET.liste.find((e) => e.disponible);
-const CARTES = CHAP.cartes;
-const NB_QUESTIONS = CARTES.filter((c) => c.type === 'question').length;
+<template id="tpl-V2Carte">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #5B3DF5; color: #FFFFFF; font-family: Nunito, sans-serif; display: flex; flex-direction: column; padding: 16px 18px 28px">
+  <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px">
+    <sc-for list="{{segments}}" as="seg" hint-placeholder-count="8"><span style="height: 4px; border-radius: 999px; background: {{seg.color}}"></span></sc-for>
+  </div>
+  <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px">
+    <span style="width: 34px; height: 34px; border-radius: 999px; background: #FFC93C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#FFC93C" stroke="#E0A21A" stroke-width="3"/><circle cx="15" cy="18" r="2.5" fill="#1B1340"/><circle cx="25" cy="18" r="2.5" fill="#1B1340"/><path d="M14 25 Q20 30 26 25" fill="none" stroke="#1B1340" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+    <span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 14px; font-weight: 900">{{kicker}}</span><span style="font-size: 12px; font-weight: 700; opacity: 0.85">Qu'est-ce qu'une action ? · {{step}}/8</span></span>
+    <a href="V2Accueil.dc.html" aria-label="Fermer" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  </div>
 
-class Ecran extends Appli.Ecran {
-  constructor(p) {
-    super(p);
-    const prog = Donnees.progression(CHAP.id);
-    // On reprend là où on s'était arrêté ; un chapitre terminé se relit depuis le début
-    this.state = { i: prog.fait ? 0 : Math.min(prog.vue, CARTES.length - 1), reponses: {} };
-    this.xpDonnee = {};
-  }
-  choix(list, carte, i) {
-    const picked = this.state.reponses[i];
+  <sc-if value="{{isSchema1}}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top: 16px; height: 270px; border-radius: 32px; background: #7B61FF; display: flex; align-items: center; justify-content: center">
+      <svg width="250" height="230" viewBox="0 0 260 240" role="img" aria-label="Une pizza découpée en parts, dont une part tirée à part"><circle cx="120" cy="128" r="92" fill="#E0A21A"/><circle cx="120" cy="128" r="80" fill="#FF6B5A"/><path d="M120 128 L120 48 M120 128 L189 88 M120 128 L189 168 M120 128 L120 208 M120 128 L51 168 M120 128 L51 88" stroke="#E0A21A" stroke-width="5"/><circle cx="92" cy="100" r="9" fill="#FFF4D6"/><circle cx="140" cy="168" r="9" fill="#FFF4D6"/><circle cx="84" cy="156" r="8" fill="#FFF4D6"/><g transform="translate(26 -26)"><path d="M134 120 L134 34 A86 86 0 0 1 208 77 Z" fill="#E0A21A"/><path d="M136 112 L136 46 A72 72 0 0 1 198 82 Z" fill="#FFC93C"/><circle cx="158" cy="72" r="7" fill="#FFF4D6"/></g><rect x="184" y="2" width="72" height="30" rx="15" fill="#FFFFFF"/><text x="220" y="22" text-anchor="middle" font-family="Nunito, sans-serif" font-size="14" font-weight="900" fill="#5B3DF5">ta part</text></svg>
+    </div>
+    <span style="margin-top: 20px; font-size: 29px; font-weight: 900; line-height: 1.08">Une action, c'est une part de pizza</span>
+    <span style="margin-top: 10px; font-size: 16px; font-weight: 700; line-height: 1.5; opacity: 0.92">L'entreprise, c'est la pizza entière. Chaque action en est une part. 1 000 000 de parts, tu en as 100 : 0,01 % de la pizza est à toi.</span>
+  </sc-if>
+
+  <sc-if value="{{isQ1}}" hint-placeholder-val="{{ false }}">
+    <span style="margin-top: 26px; font-size: 27px; font-weight: 900; line-height: 1.15">Une entreprise a 1 000 actions. Tu en as 10. Quelle part de la pizza est à toi ?</span>
+    <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{q1opts}}" as="o" hint-placeholder-count="3">
+        <button type="button" onClick="{{o.pick}}" style="height: 60px; padding: 0 18px; border-radius: 20px; border: 3px solid {{o.border}}; background: {{o.bg}}; color: #1B1340; font-size: 19px; font-weight: 900; text-align: left; box-shadow: 0 5px 0 {{o.shadow}}">{{o.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{q1done}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 18px; border-radius: 20px; padding: 14px 16px; background: {{q1fbBg}}; color: #1B1340; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 900">{{q1fbTitle}}</span><span style="font-size: 14px; font-weight: 700">10 ÷ 1 000 = 0,01, soit 1 % de l'entreprise.</span></div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{isGraph}}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top: 16px; border-radius: 32px; background: #FFFFFF; color: #1B1340; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <svg width="100%" height="130" viewBox="0 0 300 130" preserveAspectRatio="none" role="img" aria-label="Le cours monte quand les acheteurs sont plus nombreux"><path d="M0 110 L30 104 L60 112 L90 96 L120 100 L150 84 L180 88 L210 64 L240 68 L270 42 L300 26 L300 130 L0 130 Z" fill="#EEEAFE"/><path d="M0 110 L30 104 L60 112 L90 96 L120 100 L150 84 L180 88 L210 64 L240 68 L270 42 L300 26" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="294" cy="28" r="8" fill="#FFC93C" stroke="#5B3DF5" stroke-width="3"/></svg>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <span style="border-radius: 16px; background: #E4F7EC; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 900; color: #0E7A47">Acheteurs<span style="display: flex; gap: 4px"><span style="width: 18px; height: 18px; border-radius: 999px; background: #18B26B"></span><span style="width: 18px; height: 18px; border-radius: 999px; background: #18B26B"></span><span style="width: 18px; height: 18px; border-radius: 999px; background: #18B26B"></span><span style="width: 18px; height: 18px; border-radius: 999px; background: #18B26B"></span><span style="width: 18px; height: 18px; border-radius: 999px; background: #18B26B"></span></span></span>
+        <span style="border-radius: 16px; background: #FFE8E5; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 900; color: #B5321C">Vendeurs<span style="display: flex; gap: 4px"><span style="width: 18px; height: 18px; border-radius: 999px; background: #FF6B5A"></span><span style="width: 18px; height: 18px; border-radius: 999px; background: #FF6B5A"></span></span></span>
+      </div>
+    </div>
+    <span style="margin-top: 20px; font-size: 29px; font-weight: 900; line-height: 1.08">Pourquoi le prix bouge ?</span>
+    <span style="margin-top: 10px; font-size: 16px; font-weight: 700; line-height: 1.5; opacity: 0.92">Plus il y a d'acheteurs que de vendeurs, plus le prix grimpe. Quand tout le monde veut vendre, il redescend.</span>
+  </sc-if>
+
+  <sc-if value="{{isSchema2}}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top: 16px; height: 260px; border-radius: 32px; background: #7B61FF; display: flex; align-items: center; justify-content: center">
+      <svg width="300" height="220" viewBox="0 0 300 220" role="img" aria-label="Schéma : ton action rapporte par la plus-value et par le dividende">
+        <circle cx="150" cy="124" r="42" fill="#FFC93C" stroke="#E0A21A" stroke-width="6"/><circle cx="138" cy="118" r="4" fill="#1B1340"/><circle cx="162" cy="118" r="4" fill="#1B1340"/><path d="M138 134 Q150 144 162 134" fill="none" stroke="#1B1340" stroke-width="4" stroke-linecap="round"/>
+        <path d="M112 100 C 86 80, 72 62, 66 46" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <rect x="10" y="4" width="112" height="40" rx="20" fill="#18B26B"/><text x="66" y="30" text-anchor="middle" font-family="Nunito, sans-serif" font-size="15" font-weight="900" fill="#FFFFFF">▲ plus-value</text>
+        <path d="M188 146 C 214 166, 228 180, 234 190" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <rect x="178" y="176" width="112" height="40" rx="20" fill="#FFFFFF"/><text x="234" y="202" text-anchor="middle" font-family="Nunito, sans-serif" font-size="15" font-weight="900" fill="#5B3DF5">dividende</text>
+      </svg>
+    </div>
+    <span style="margin-top: 20px; font-size: 29px; font-weight: 900; line-height: 1.08">Deux façons de gagner</span>
+    <span style="margin-top: 10px; font-size: 16px; font-weight: 700; line-height: 1.5; opacity: 0.92">La plus-value : tu revends plus cher que ton prix d'achat. Le dividende : l'entreprise te reverse une part de ses bénéfices.</span>
+  </sc-if>
+
+  <sc-if value="{{isQ2}}" hint-placeholder-val="{{ false }}">
+    <span style="margin-top: 26px; align-self: flex-start; font-size: 13px; font-weight: 900; background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 999px">Vrai ou faux ?</span>
+    <span style="margin-top: 14px; font-size: 28px; font-weight: 900; line-height: 1.15">« Une fois achetée, une action ne peut que prendre de la valeur. »</span>
+    <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{q2opts}}" as="o" hint-placeholder-count="2">
+        <button type="button" onClick="{{o.pick}}" style="height: 76px; border-radius: 22px; border: 3px solid {{o.border}}; background: {{o.bg}}; color: #1B1340; font-size: 21px; font-weight: 900; box-shadow: 0 5px 0 {{o.shadow}}">{{o.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{q2done}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 18px; border-radius: 20px; padding: 14px 16px; background: {{q2fbBg}}; color: #1B1340; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 900">{{q2fbTitle}}</span><span style="font-size: 14px; font-weight: 700">C'est faux : le prix peut aussi baisser, et tu peux perdre une partie de ta mise.</span></div>
+    </sc-if>
+  </sc-if>
+
+  <div style="margin-top: auto; display: flex; gap: 10px">
+    <button type="button" onClick="{{prev}}" aria-label="Carte précédente" style="width: 58px; height: 58px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{next}}" style="flex-grow: 1; height: 58px; border-radius: 999px; border: 0; background: {{ctaBg}}; color: {{ctaFg}}; font-size: 18px; font-weight: 900; box-shadow: 0 5px 0 {{ctaShadow}}">{{ctaLabel}}</button>
+    </sc-if>
+    <sc-if value="{{isLastReady}}" hint-placeholder-val="{{ false }}">
+      <a href="V2Parcours.dc.html" style="flex-grow: 1; height: 58px; border-radius: 999px; background: #18B26B; color: #FFFFFF; font-size: 18px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 0 #0E8A51">Chapitre terminé !</a>
+    </sc-if>
+  </div>
+</div>
+</template>
+<template id="tpl-V3Carte">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; font-family: Inter, system-ui, sans-serif; color: #F2F3F5; display: flex; flex-direction: column; padding: 38px 20px 28px; gap: 16px">
+  <svg class="xmas-garland" width="390" height="26" viewBox="0 0 390 26" aria-hidden="true"><path d="M0 6 Q 13 13 26 7 T 52 7 T 78 7 T 104 7 T 130 7 T 156 7 T 182 7 T 208 7 T 234 7 T 260 7 T 286 7 T 312 7 T 338 7 T 364 7 T 390 7" fill="none" stroke="#3A3F47" stroke-width="1.4"/><g class="tw1"><rect x="10.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="12" cy="14" rx="3.4" ry="4.6" fill="#FF5A3C"/></g><g class="tw2"><rect x="36.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="38" cy="18" rx="3.4" ry="4.6" fill="#F5C451"/></g><g class="tw1"><rect x="62.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="64" cy="14" rx="3.4" ry="4.6" fill="#2BD67B"/></g><g class="tw2"><rect x="88.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="90" cy="18" rx="3.4" ry="4.6" fill="#6FA8FF"/></g><g class="tw1"><rect x="114.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="116" cy="14" rx="3.4" ry="4.6" fill="#FF5A3C"/></g><g class="tw2"><rect x="140.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="142" cy="18" rx="3.4" ry="4.6" fill="#F5C451"/></g><g class="tw1"><rect x="166.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="168" cy="14" rx="3.4" ry="4.6" fill="#2BD67B"/></g><g class="tw2"><rect x="192.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="194" cy="18" rx="3.4" ry="4.6" fill="#6FA8FF"/></g><g class="tw1"><rect x="218.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="220" cy="14" rx="3.4" ry="4.6" fill="#FF5A3C"/></g><g class="tw2"><rect x="244.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="246" cy="18" rx="3.4" ry="4.6" fill="#F5C451"/></g><g class="tw1"><rect x="270.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="272" cy="14" rx="3.4" ry="4.6" fill="#2BD67B"/></g><g class="tw2"><rect x="296.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="298" cy="18" rx="3.4" ry="4.6" fill="#6FA8FF"/></g><g class="tw1"><rect x="322.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="324" cy="14" rx="3.4" ry="4.6" fill="#FF5A3C"/></g><g class="tw2"><rect x="348.4" y="11" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="350" cy="18" rx="3.4" ry="4.6" fill="#F5C451"/></g><g class="tw1"><rect x="374.4" y="7" width="3.2" height="3" rx="0.8" fill="#5E636C"/><ellipse cx="376" cy="14" rx="3.4" ry="4.6" fill="#2BD67B"/></g></svg>
+  <div class="xmas-snow" aria-hidden="true"><i style="left:76px;animation-duration:21.5s;animation-delay:-18.7s"><b style="width:2.5px;height:2.5px;opacity:0.46;--amp:6px;animation-duration:4.8s;animation-delay:-4.6s"></b></i><i style="left:227px;animation-duration:17.1s;animation-delay:-2.1s"><b style="width:2.3px;height:2.3px;opacity:0.47;--amp:9px;animation-duration:3.7s;animation-delay:-1.9s"></b></i><i style="left:63px;animation-duration:19.4s;animation-delay:-6.9s"><b style="width:3.0px;height:3.0px;opacity:0.42;--amp:6px;animation-duration:4.7s;animation-delay:-4.6s"></b></i><i style="left:157px;animation-duration:15.7s;animation-delay:-3.0s"><b style="width:2.8px;height:2.8px;opacity:0.34;--amp:8px;animation-duration:4.1s;animation-delay:-0.3s"></b></i><i style="left:342px;animation-duration:18.6s;animation-delay:-0.8s"><b style="width:2.7px;height:2.7px;opacity:0.34;--amp:9px;animation-duration:2.9s;animation-delay:-0.6s"></b></i><i style="left:189px;animation-duration:18.9s;animation-delay:-9.5s"><b style="width:2.5px;height:2.5px;opacity:0.42;--amp:6px;animation-duration:3.7s;animation-delay:-3.0s"></b></i><i style="left:317px;animation-duration:15.3s;animation-delay:-9.6s"><b style="width:2.3px;height:2.3px;opacity:0.41;--amp:8px;animation-duration:3.7s;animation-delay:-0.8s"></b></i><i style="left:42px;animation-duration:17.5s;animation-delay:-1.6s"><b style="width:2.7px;height:2.7px;opacity:0.47;--amp:10px;animation-duration:2.8s;animation-delay:-2.1s"></b></i><i style="left:140px;animation-duration:16.0s;animation-delay:-2.7s"><b style="width:2.3px;height:2.3px;opacity:0.44;--amp:8px;animation-duration:5.1s;animation-delay:-2.7s"></b></i><i style="left:174px;animation-duration:17.1s;animation-delay:-11.7s"><b style="width:2.5px;height:2.5px;opacity:0.41;--amp:7px;animation-duration:3.9s;animation-delay:-3.8s"></b></i><i style="left:314px;animation-duration:20.3s;animation-delay:-14.4s"><b style="width:2.1px;height:2.1px;opacity:0.44;--amp:8px;animation-duration:3.7s;animation-delay:-0.8s"></b></i><i style="left:35px;animation-duration:20.2s;animation-delay:-16.4s"><b style="width:2.0px;height:2.0px;opacity:0.45;--amp:6px;animation-duration:3.3s;animation-delay:-1.7s"></b></i><i style="left:368px;animation-duration:21.1s;animation-delay:-12.9s"><b style="width:2.2px;height:2.2px;opacity:0.32;--amp:8px;animation-duration:3.3s;animation-delay:-3.2s"></b></i><i style="left:100px;animation-duration:16.1s;animation-delay:-1.5s"><b style="width:2.8px;height:2.8px;opacity:0.45;--amp:9px;animation-duration:3.6s;animation-delay:-0.8s"></b></i><i style="left:59px;animation-duration:21.0s;animation-delay:-1.6s"><b style="width:2.7px;height:2.7px;opacity:0.53;--amp:7px;animation-duration:4.9s;animation-delay:-0.8s"></b></i><i style="left:268px;animation-duration:16.8s;animation-delay:-4.9s"><b style="width:3.0px;height:3.0px;opacity:0.42;--amp:7px;animation-duration:4.5s;animation-delay:-3.6s"></b></i><i style="left:101px;animation-duration:16.9s;animation-delay:-7.4s"><b style="width:2.3px;height:2.3px;opacity:0.43;--amp:6px;animation-duration:4.8s;animation-delay:-1.4s"></b></i><i style="left:182px;animation-duration:21.9s;animation-delay:-1.2s"><b style="width:2.9px;height:2.9px;opacity:0.42;--amp:7px;animation-duration:3.5s;animation-delay:-1.8s"></b></i><i style="left:302px;animation-duration:17.2s;animation-delay:-6.2s"><b style="width:2.4px;height:2.4px;opacity:0.32;--amp:6px;animation-duration:5.0s;animation-delay:-0.5s"></b></i><i style="left:42px;animation-duration:19.1s;animation-delay:-16.8s"><b style="width:2.2px;height:2.2px;opacity:0.47;--amp:9px;animation-duration:4.0s;animation-delay:-3.5s"></b></i><i style="left:355px;animation-duration:21.3s;animation-delay:-1.0s"><b style="width:2.4px;height:2.4px;opacity:0.51;--amp:10px;animation-duration:5.1s;animation-delay:-0.5s"></b></i><i style="left:274px;animation-duration:20.7s;animation-delay:-15.7s"><b style="width:3.0px;height:3.0px;opacity:0.49;--amp:6px;animation-duration:2.7s;animation-delay:-2.6s"></b></i><i style="left:183px;animation-duration:15.6s;animation-delay:-2.8s"><b style="width:2.1px;height:2.1px;opacity:0.40;--amp:8px;animation-duration:5.1s;animation-delay:-1.4s"></b></i><i style="left:137px;animation-duration:19.7s;animation-delay:-2.3s"><b style="width:3.1px;height:3.1px;opacity:0.55;--amp:7px;animation-duration:3.6s;animation-delay:-3.4s"></b></i><i style="left:192px;animation-duration:18.8s;animation-delay:-1.8s"><b style="width:2.6px;height:2.6px;opacity:0.41;--amp:8px;animation-duration:3.1s;animation-delay:-2.8s"></b></i><i style="left:43px;animation-duration:16.3s;animation-delay:-3.2s"><b style="width:2.3px;height:2.3px;opacity:0.42;--amp:8px;animation-duration:4.6s;animation-delay:-4.6s"></b></i><i style="left:46px;animation-duration:21.1s;animation-delay:-5.0s"><b style="width:2.1px;height:2.1px;opacity:0.53;--amp:7px;animation-duration:3.8s;animation-delay:-1.6s"></b></i><i style="left:286px;animation-duration:18.4s;animation-delay:-6.3s"><b style="width:2.0px;height:2.0px;opacity:0.41;--amp:9px;animation-duration:4.4s;animation-delay:-3.9s"></b></i><i style="left:129px;animation-duration:15.4s;animation-delay:-7.3s"><b style="width:2.5px;height:2.5px;opacity:0.31;--amp:6px;animation-duration:5.0s;animation-delay:-0.6s"></b></i><i style="left:49px;animation-duration:16.8s;animation-delay:-11.0s"><b style="width:2.7px;height:2.7px;opacity:0.31;--amp:7px;animation-duration:4.7s;animation-delay:-4.4s"></b></i><i style="left:341px;animation-duration:17.2s;animation-delay:-8.5s"><b style="width:2.3px;height:2.3px;opacity:0.36;--amp:8px;animation-duration:2.7s;animation-delay:-0.7s"></b></i><i style="left:78px;animation-duration:18.0s;animation-delay:-1.0s"><b style="width:3.1px;height:3.1px;opacity:0.49;--amp:6px;animation-duration:2.8s;animation-delay:-1.3s"></b></i><i style="left:242px;animation-duration:15.7s;animation-delay:-14.6s"><b style="width:2.7px;height:2.7px;opacity:0.53;--amp:10px;animation-duration:4.3s;animation-delay:-2.2s"></b></i><i style="left:229px;animation-duration:18.0s;animation-delay:-18.0s"><b style="width:2.6px;height:2.6px;opacity:0.43;--amp:9px;animation-duration:2.9s;animation-delay:-0.8s"></b></i><i style="left:139px;animation-duration:11.1s;animation-delay:-8.5s"><b style="width:4.3px;height:4.3px;opacity:0.64;--amp:20px;animation-duration:5.1s;animation-delay:-2.4s"></b></i><i style="left:347px;animation-duration:9.1s;animation-delay:-4.0s"><b style="width:5.5px;height:5.5px;opacity:0.67;--amp:21px;animation-duration:3.3s;animation-delay:-1.4s"></b></i><i style="left:30px;animation-duration:11.7s;animation-delay:-10.2s"><b style="width:5.3px;height:5.3px;opacity:0.83;--amp:15px;animation-duration:2.8s;animation-delay:-2.7s"></b></i><i style="left:203px;animation-duration:11.7s;animation-delay:-0.4s"><b style="width:5.2px;height:5.2px;opacity:0.67;--amp:16px;animation-duration:4.6s;animation-delay:-4.1s"></b></i><i style="left:37px;animation-duration:12.5s;animation-delay:-5.7s"><b style="width:4.0px;height:4.0px;opacity:0.74;--amp:20px;animation-duration:4.2s;animation-delay:-1.5s"></b></i><i style="left:344px;animation-duration:13.0s;animation-delay:-8.0s"><b style="width:5.5px;height:5.5px;opacity:0.83;--amp:15px;animation-duration:2.7s;animation-delay:-2.1s"></b></i><i style="left:232px;animation-duration:11.0s;animation-delay:-10.8s"><b style="width:4.9px;height:4.9px;opacity:0.77;--amp:19px;animation-duration:3.5s;animation-delay:-2.4s"></b></i><i style="left:5px;animation-duration:11.9s;animation-delay:-10.3s"><b style="width:5.2px;height:5.2px;opacity:0.84;--amp:18px;animation-duration:4.4s;animation-delay:-2.5s"></b></i><i style="left:210px;animation-duration:11.8s;animation-delay:-6.7s"><b style="width:5.4px;height:5.4px;opacity:0.83;--amp:21px;animation-duration:4.9s;animation-delay:-2.9s"></b></i><i style="left:139px;animation-duration:11.8s;animation-delay:-2.7s"><b style="width:4.6px;height:4.6px;opacity:0.67;--amp:15px;animation-duration:3.8s;animation-delay:-3.6s"></b></i><i style="left:390px;animation-duration:13.4s;animation-delay:-7.9s"><b style="width:4.3px;height:4.3px;opacity:0.69;--amp:17px;animation-duration:3.8s;animation-delay:-1.0s"></b></i><i style="left:145px;animation-duration:10.4s;animation-delay:-0.3s"><b style="width:4.2px;height:4.2px;opacity:0.84;--amp:20px;animation-duration:3.3s;animation-delay:-1.1s"></b></i><i style="left:228px;animation-duration:9.2s;animation-delay:-8.1s"><b style="width:5.2px;height:5.2px;opacity:0.84;--amp:19px;animation-duration:4.2s;animation-delay:-3.5s"></b></i><i style="left:36px;animation-duration:9.5s;animation-delay:-7.1s"><b style="width:4.9px;height:4.9px;opacity:0.72;--amp:16px;animation-duration:2.9s;animation-delay:-1.4s"></b></i><i style="left:137px;animation-duration:11.4s;animation-delay:-7.5s"><b style="width:5.4px;height:5.4px;opacity:0.79;--amp:15px;animation-duration:4.8s;animation-delay:-4.3s"></b></i><i style="left:84px;animation-duration:9.8s;animation-delay:-4.2s"><b style="width:3.9px;height:3.9px;opacity:0.84;--amp:15px;animation-duration:5.1s;animation-delay:-3.4s"></b></i><i style="left:385px;animation-duration:9.4s;animation-delay:-7.8s"><b style="width:4.9px;height:4.9px;opacity:0.77;--amp:19px;animation-duration:2.9s;animation-delay:-1.4s"></b></i><i style="left:105px;animation-duration:9.1s;animation-delay:-5.8s"><b style="width:5.3px;height:5.3px;opacity:0.83;--amp:15px;animation-duration:3.3s;animation-delay:-0.4s"></b></i><i style="left:49px;animation-duration:13.3s;animation-delay:-9.4s"><b style="width:4.0px;height:4.0px;opacity:0.70;--amp:14px;animation-duration:4.2s;animation-delay:-1.3s"></b></i><i style="left:304px;animation-duration:13.8s;animation-delay:-12.8s"><b style="width:5.2px;height:5.2px;opacity:0.63;--amp:15px;animation-duration:3.6s;animation-delay:-1.2s"></b></i><i style="left:69px;animation-duration:12.2s;animation-delay:-3.4s"><b style="width:4.2px;height:4.2px;opacity:0.73;--amp:20px;animation-duration:5.2s;animation-delay:-0.8s"></b></i><i style="left:132px;animation-duration:12.1s;animation-delay:-3.9s"><b style="width:4.6px;height:4.6px;opacity:0.74;--amp:17px;animation-duration:4.6s;animation-delay:-2.1s"></b></i><i style="left:60px;animation-duration:7.9s;animation-delay:-4.3s"><b style="width:11.1px;height:11.1px;opacity:0.59;--amp:31px;animation-duration:5.2s;animation-delay:-1.0s;filter:blur(2.2px)"></b></i><i style="left:186px;animation-duration:6.5s;animation-delay:-5.9s"><b style="width:9.3px;height:9.3px;opacity:0.62;--amp:25px;animation-duration:3.1s;animation-delay:-0.8s;filter:blur(2.2px)"></b></i><i style="left:25px;animation-duration:7.6s;animation-delay:-6.4s"><b style="width:9.5px;height:9.5px;opacity:0.54;--amp:26px;animation-duration:2.7s;animation-delay:-1.5s;filter:blur(2.2px)"></b></i><i style="left:14px;animation-duration:7.3s;animation-delay:-3.8s"><b style="width:8.2px;height:8.2px;opacity:0.68;--amp:28px;animation-duration:4.9s;animation-delay:-1.5s;filter:blur(2.2px)"></b></i><i style="left:231px;animation-duration:5.5s;animation-delay:-4.5s"><b style="width:11.5px;height:11.5px;opacity:0.59;--amp:33px;animation-duration:2.7s;animation-delay:-1.1s;filter:blur(2.2px)"></b></i><i style="left:60px;animation-duration:6.3s;animation-delay:-1.9s"><b style="width:11.8px;height:11.8px;opacity:0.60;--amp:24px;animation-duration:4.1s;animation-delay:-3.1s;filter:blur(2.2px)"></b></i><i style="left:243px;animation-duration:7.5s;animation-delay:-3.7s"><b style="width:9.0px;height:9.0px;opacity:0.51;--amp:35px;animation-duration:3.0s;animation-delay:-2.0s;filter:blur(2.2px)"></b></i><i style="left:298px;animation-duration:6.9s;animation-delay:-0.2s"><b style="width:9.6px;height:9.6px;opacity:0.46;--amp:31px;animation-duration:3.7s;animation-delay:-0.2s;filter:blur(2.2px)"></b></i></div>
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="V3Accueil.dc.html" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 999px; background: #14161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; flex-grow: 1">
+      <sc-for list="{{segments}}" as="seg" hint-placeholder-count="8"><div style="height: 4px; border-radius: 999px; background: {{seg.color}}"></div></sc-for>
+    </div>
+    <span style="font-size: 13px; font-weight: 600; color: #8D929B; font-variant-numeric: tabular-nums">{{step}}/8</span>
+  </div>
+
+  <div style="position: relative; flex-grow: 1">
+    <div style="position: absolute; left: 24px; right: 24px; top: 24px; bottom: 0; border-radius: 28px; background: #1C1F24"></div>
+    <div style="position: absolute; left: 12px; right: 12px; top: 12px; bottom: 12px; border-radius: 28px; background: #2A2D33"></div>
+    <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 24px; border-radius: 28px; background: #F6F4EF; color: #0A0B0D; overflow: hidden; display: flex; flex-direction: column">
+
+      <sc-if value="{{isSchema1}}" hint-placeholder-val="{{ true }}">
+        <div style="height: 200px; flex-shrink: 0; background: #D9F5E5; display: flex; align-items: center; justify-content: center">
+          <svg width="270" height="160" viewBox="0 0 270 160" role="img" aria-label="Une entreprise découpée en 1 000 000 de parts, dont 100 t'appartiennent">
+            <defs><pattern id="sqA" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="18" height="18" rx="4" fill="#A9E8C5"/></pattern></defs>
+            <rect x="0" y="30" width="198" height="110" fill="url(#sqA)"/>
+            <rect x="156" y="52" width="18" height="18" rx="4" fill="#0A0B0D"/>
+            <path d="M174 52 C 192 30, 206 22, 216 20" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round"/>
+            <rect x="206" y="4" width="64" height="28" rx="14" fill="#0A0B0D"/><text x="238" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#2BD67B">ta part</text>
+            <text x="0" y="156" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1D4A35">L'entreprise = toutes les cases</text>
+          </svg>
+        </div>
+        <div style="padding: 20px 22px 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #16734C; background: #D9F5E5; padding: 4px 8px; border-radius: 6px">SCHÉMA</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em">Une action, c'est une petite part d'entreprise</span>
+          <span style="font-size: 15px; line-height: 1.5; color: #3A3F47">En l'achetant, tu deviens <b style="color: #0A0B0D">actionnaire</b> : propriétaire d'un petit morceau de la société.</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #3A3F47; border-top: 1px solid #E2DED5; padding-top: 10px; font-variant-numeric: tabular-nums">
+            <span style="display: flex; justify-content: space-between"><span>Actions au total</span><span>1 000 000</span></span>
+            <span style="display: flex; justify-content: space-between"><span>Tes actions</span><span>100</span></span>
+            <span style="display: flex; justify-content: space-between; font-weight: 700; color: #0A0B0D"><span>Ta part</span><span style="color: #16734C">0,01 %</span></span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isQ1}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">QUESTION</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">Une entreprise a 1 000 actions. Tu en possèdes 10. Quelle part de l'entreprise as-tu ?</span>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+            <sc-for list="{{q1opts}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" style="height: 56px; padding: 0 16px; border-radius: 14px; border: 2px solid {{o.border}}; background: {{o.bg}}; color: #0A0B0D; font-size: 17px; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 12px"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EDEAE3; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{o.letter}}</span>{{o.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{q1done}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 14px; line-height: 1.5; border-radius: 12px; padding: 12px 14px; background: {{q1fbBg}}; color: {{q1fbFg}}"><b>{{q1fbTitle}}</b> 10 ÷ 1 000 = 0,01, soit 1 % de l'entreprise.</span>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isGraph}}" hint-placeholder-val="{{ false }}">
+        <div style="height: 210px; flex-shrink: 0; background: #E6E2FD; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+          <svg width="100%" height="110" viewBox="0 0 310 110" preserveAspectRatio="none" role="img" aria-label="Le cours monte quand les acheteurs sont plus nombreux">
+            <path d="M0 92 L30 88 L60 94 L90 80 L120 84 L150 70 L180 74 L210 54 L240 58 L270 36 L310 22 L310 110 L0 110 Z" fill="#CFC8FB"/>
+            <path d="M0 92 L30 88 L60 94 L90 80 L120 84 L150 70 L180 74 L210 54 L240 58 L270 36 L310 22" fill="none" stroke="#3B2BB8" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="306" cy="23" r="5" fill="#3B2BB8" stroke="#E6E2FD" stroke-width="2"/>
+          </svg>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 11px; font-weight: 700">
+            <span style="display: flex; flex-direction: column; gap: 4px; color: #16734C">ACHETEURS<span style="height: 12px; border-radius: 3px; background: #BCE9D0"><span style="display: block; width: 85%; height: 12px; border-radius: 3px; background: #1F9D63"></span></span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px; color: #B5321C">VENDEURS<span style="height: 12px; border-radius: 3px; background: #F7D0C8"><span style="display: block; width: 35%; height: 12px; border-radius: 3px; background: #E5482B"></span></span></span>
+          </div>
+        </div>
+        <div style="padding: 18px 22px 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #3B2BB8; background: #E6E2FD; padding: 4px 8px; border-radius: 6px">GRAPHIQUE</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em">Pourquoi le prix bouge ?</span>
+          <span style="font-size: 15px; line-height: 1.5; color: #3A3F47">Le cours suit l'<b style="color: #0A0B0D">offre et la demande</b>. Plus d'acheteurs que de vendeurs : il monte. L'inverse : il baisse.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isSchema2}}" hint-placeholder-val="{{ false }}">
+        <div style="height: 200px; flex-shrink: 0; background: #FCEBCB; display: flex; align-items: center; justify-content: center">
+          <svg width="290" height="160" viewBox="0 0 290 160" role="img" aria-label="Schéma : ton action rapporte par la plus-value et par le dividende">
+            <rect x="0" y="6" width="104" height="30" rx="15" fill="#1F9D63"/><circle cx="19" cy="21" r="9" fill="#FFFFFF"/><path d="M14 24 L18 20 L20.5 22.5 L24.5 18" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 18 H24.5 V21" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">plus-value</text>
+            <rect x="186" y="6" width="104" height="30" rx="15" fill="#A86A06"/><circle cx="203" cy="21" r="7" fill="#F5A524" stroke="#FFF1D6" stroke-width="2"/><text x="250" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">dividende</text>
+            <path d="M122 104 C 122 74, 52 78, 52 46" fill="none" stroke="#1F9D63" stroke-width="3" stroke-linecap="round"/><path d="M45 52 L52 44 L59 52" fill="none" stroke="#1F9D63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M168 104 C 168 74, 238 78, 238 46" fill="none" stroke="#A86A06" stroke-width="3" stroke-linecap="round"/><path d="M231 52 L238 44 L245 52" fill="none" stroke="#A86A06" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="95" y="104" width="100" height="48" rx="14" fill="#0A0B0D"/><text x="145" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#F2F3F5">Ton action</text>
+          </svg>
+        </div>
+        <div style="padding: 20px 22px 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #16734C; background: #D9F5E5; padding: 4px 8px; border-radius: 6px">SCHÉMA</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em">Deux façons de gagner</span>
+          <span style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #3A3F47"><span><b style="color: #0A0B0D">Plus-value</b> : tu revends plus cher que ton prix d'achat.</span><span><b style="color: #0A0B0D">Dividende</b> : l'entreprise te verse une part de ses bénéfices.</span></span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isQ2}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">VRAI OU FAUX</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">« Une fois achetée, une action ne peut que prendre de la valeur. »</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px">
+            <sc-for list="{{q2opts}}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{o.pick}}" style="height: 64px; border-radius: 14px; border: 2px solid {{o.border}}; background: {{o.bg}}; color: #0A0B0D; font-size: 18px; font-weight: 700">{{o.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{q2done}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 14px; line-height: 1.5; border-radius: 12px; padding: 12px 14px; background: {{q2fbBg}}; color: {{q2fbFg}}"><b>{{q2fbTitle}}</b> C'est faux : le prix peut aussi baisser, et tu peux perdre une partie de ta mise.</span>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px">
+    <button type="button" onClick="{{prev}}" aria-label="Carte précédente" style="width: 56px; height: 56px; border-radius: 999px; border: 0; background: #14161A; color: #F2F3F5; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{next}}" style="flex-grow: 1; height: 56px; border-radius: 999px; border: 0; background: {{ctaBg}}; color: {{ctaFg}}; font-size: 16px; font-weight: 700">{{ctaLabel}}</button>
+    </sc-if>
+    <sc-if value="{{isLastReady}}" hint-placeholder-val="{{ false }}">
+      <a href="V3Parcours.dc.html" style="flex-grow: 1; height: 56px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">Terminer le chapitre</a>
+    </sc-if>
+  </div>
+</div>
+</template>
+<script src="../commun/moteur.js"></script>
+<script>
+/* Logique des écrans de cette page */
+CLS["V1Carte"]=(function(){
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, a1: null, a2: null }; }
+  opts(list, good, picked, key) {
     return list.map((o) => {
       let bg = '#FFFFFF', border = '#E2DED5';
-      if (picked && o.id === carte.bonne) { bg = '#E3F5EA'; border = '#1F9D63'; }
+      if (picked && o.id === good) { bg = '#E3F5EA'; border = '#1F9D63'; }
       else if (picked === o.id) { bg = '#FDE8E4'; border = '#E5482B'; }
-      return Object.assign({}, o, { bg, border, pick: () => {
-        if (this.state.reponses[i]) return;
-        this.xpDonnee[i] = Donnees.repondre(CHAP.id, i, o.id === carte.bonne, carte.xp);
-        this.setState({ reponses: Object.assign({}, this.state.reponses, { [i]: o.id }) });
-      } });
+      return { ...o, bg, border, pick: () => { if (!picked) this.setState({ [key]: o.id }); } };
     });
   }
-  // Retour d'une question : titre + couleurs (l'XP n'est affichée que si elle est gagnée cette fois-ci)
-  retour(i, bravo, rate) {
-    const carte = CARTES[i], r = this.state.reponses[i];
-    const juste = r === carte.bonne;
-    const gagne = juste && this.xpDonnee[i];
-    return {
-      titre: juste ? bravo + (gagne ? ' +' + carte.xp + ' XP' : '') : rate,
-      bg: juste ? '#E3F5EA' : '#FDE8E4', fg: juste ? '#1D4A35' : '#6B2717', fait: !!r
-    };
-  }
   renderVals() {
-    const { i, reponses } = this.state;
-    const carte = CARTES[i];
-    const step = i + 1, total = CARTES.length;
-    const segments = CARTES.map((_, k) => ({ color: k < step ? '#2BD67B' : '#24272D' }));
-    const blocked = carte.type === 'question' && !reponses[i];
-    const last = i === total - 1;
-    const vues = {}; vues[carte.vue] = true;
-    const idx = (vue) => CARTES.findIndex((c) => c.vue === vue);
-    const q1 = idx('quellePart'), q2 = idx('vraiFauxValeur');
-    const f1 = q1 >= 0 ? this.retour(q1, 'Bien vu !', 'Pas tout à fait.') : {};
-    const f2 = q2 >= 0 ? this.retour(q2, 'Exact !', 'Attention !') : {};
+    const { i, a1, a2 } = this.state;
+    const step = 3 + i;
+    const segments = [];
+    for (let k = 1; k <= 8; k++) segments.push({ color: k <= step ? '#2BD67B' : '#24272D' });
+    const blocked = (i === 1 && !a1) || (i === 4 && !a2);
+    const last = i === 4;
     return {
-      step, total, segments, vues,
-      q1opts: q1 >= 0 ? this.choix([{ id: 'a', letter: 'A', label: '0,1 %' }, { id: 'b', letter: 'B', label: '1 %' }, { id: 'c', letter: 'C', label: '10 %' }], CARTES[q1], q1) : [],
-      q1done: f1.fait, q1fbTitle: f1.titre, q1fbBg: f1.bg, q1fbFg: f1.fg,
-      q2opts: q2 >= 0 ? this.choix([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], CARTES[q2], q2) : [],
-      q2done: f2.fait, q2fbTitle: f2.titre, q2fbBg: f2.bg, q2fbFg: f2.fg,
-      notLast: !last || blocked, isLastReady: last && !blocked,
+      step, segments,
+      isSchema1: i === 0, isQ1: i === 1, isGraph: i === 2, isSchema2: i === 3, isQ2: i === 4,
+      q1opts: this.opts([{ id: 'a', letter: 'A', label: '0,1 %' }, { id: 'b', letter: 'B', label: '1 %' }, { id: 'c', letter: 'C', label: '10 %' }], 'b', a1, 'a1'),
+      q1done: !!a1, q1fbTitle: a1 === 'b' ? 'Bien vu ! +10 XP' : 'Pas tout à fait.', q1fbBg: a1 === 'b' ? '#E3F5EA' : '#FDE8E4', q1fbFg: a1 === 'b' ? '#1D4A35' : '#6B2717',
+      q2opts: this.opts([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], 'f', a2, 'a2'),
+      q2done: !!a2, q2fbTitle: a2 === 'f' ? 'Exact ! +10 XP' : 'Attention !', q2fbBg: a2 === 'f' ? '#E3F5EA' : '#FDE8E4', q2fbFg: a2 === 'f' ? '#1D4A35' : '#6B2717',
+      notLast: !last || !a2, isLastReady: last && !!a2,
       ctaLabel: blocked ? 'Réponds pour continuer' : 'Continuer',
       ctaBg: blocked ? '#1C1F24' : '#2BD67B', ctaFg: blocked ? '#5E636C' : '#04200F',
-      next: () => {
-        if (blocked || last) return;
-        Donnees.carteLue(CHAP.id, i);
-        this.setState({ i: i + 1 });
-      },
-      prev: () => this.setState({ i: Math.max(0, i - 1) }),
-      terminer: () => {
-        Donnees.carteLue(CHAP.id, i);
-        Donnees.terminerChapitre(CHAP.id, NB_QUESTIONS);
-      }
+      next: () => { if (!blocked && i < 4) this.setState({ i: i + 1 }); },
+      prev: () => this.setState({ i: Math.max(0, i - 1) })
     };
   }
 }
 
-Appli.monter(Ecran);
+return Component;})();
+CLS["V2Carte"]=(function(){
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, a1: null, a2: null }; }
+  opts(list, good, picked, key) {
+    return list.map((o) => {
+      let bg = '#FFFFFF', border = '#FFFFFF', shadow = '#3F25C9';
+      if (picked && o.id === good) { bg = '#E4F7EC'; border = '#18B26B'; shadow = '#0E8A51'; }
+      else if (picked === o.id) { bg = '#FFE8E5'; border = '#FF6B5A'; shadow = '#C8412F'; }
+      return { ...o, bg, border, shadow, pick: () => { if (!picked) this.setState({ [key]: o.id }); } };
+    });
+  }
+  renderVals() {
+    const { i, a1, a2 } = this.state;
+    const step = 3 + i;
+    const segments = [];
+    for (let k = 1; k <= 8; k++) segments.push({ color: k <= step ? '#FFFFFF' : 'rgba(255,255,255,0.3)' });
+    const blocked = (i === 1 && !a1) || (i === 4 && !a2);
+    const last = i === 4;
+    const kickers = ['Sou t’explique', 'À toi de jouer !', 'Regarde le graphique', 'Sou t’explique', 'Dernier défi !'];
+    return {
+      step, segments, kicker: kickers[i],
+      isSchema1: i === 0, isQ1: i === 1, isGraph: i === 2, isSchema2: i === 3, isQ2: i === 4,
+      q1opts: this.opts([{ id: 'a', label: '0,1 %' }, { id: 'b', label: '1 %' }, { id: 'c', label: '10 %' }], 'b', a1, 'a1'),
+      q1done: !!a1, q1fbTitle: a1 === 'b' ? 'Bravo ! +10 XP' : 'Oups, presque !', q1fbBg: a1 === 'b' ? '#C9F2DA' : '#FFD9D3',
+      q2opts: this.opts([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], 'f', a2, 'a2'),
+      q2done: !!a2, q2fbTitle: a2 === 'f' ? 'Exact ! +10 XP' : 'Attention !', q2fbBg: a2 === 'f' ? '#C9F2DA' : '#FFD9D3',
+      notLast: !last || !a2, isLastReady: last && !!a2,
+      ctaLabel: blocked ? 'Choisis une réponse' : 'J’ai compris !',
+      ctaBg: blocked ? 'rgba(255,255,255,0.2)' : '#FFC93C', ctaFg: blocked ? 'rgba(255,255,255,0.75)' : '#1B1340', ctaShadow: blocked ? 'transparent' : '#D9A21F',
+      next: () => { if (!blocked && i < 4) this.setState({ i: i + 1 }); },
+      prev: () => this.setState({ i: Math.max(0, i - 1) })
+    };
+  }
+}
+
+return Component;})();
+CLS["V3Carte"]=(function(){
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, a1: null, a2: null }; }
+  opts(list, good, picked, key) {
+    return list.map((o) => {
+      let bg = '#FFFFFF', border = '#E2DED5';
+      if (picked && o.id === good) { bg = '#E3F5EA'; border = '#1F9D63'; }
+      else if (picked === o.id) { bg = '#FDE8E4'; border = '#E5482B'; }
+      return { ...o, bg, border, pick: () => { if (!picked) this.setState({ [key]: o.id }); } };
+    });
+  }
+  renderVals() {
+    const { i, a1, a2 } = this.state;
+    const step = 3 + i;
+    const segments = [];
+    for (let k = 1; k <= 8; k++) segments.push({ color: k <= step ? '#2BD67B' : '#24272D' });
+    const blocked = (i === 1 && !a1) || (i === 4 && !a2);
+    const last = i === 4;
+    return {
+      step, segments,
+      isSchema1: i === 0, isQ1: i === 1, isGraph: i === 2, isSchema2: i === 3, isQ2: i === 4,
+      q1opts: this.opts([{ id: 'a', letter: 'A', label: '0,1 %' }, { id: 'b', letter: 'B', label: '1 %' }, { id: 'c', letter: 'C', label: '10 %' }], 'b', a1, 'a1'),
+      q1done: !!a1, q1fbTitle: a1 === 'b' ? 'Bien vu ! +10 XP' : 'Pas tout à fait.', q1fbBg: a1 === 'b' ? '#E3F5EA' : '#FDE8E4', q1fbFg: a1 === 'b' ? '#1D4A35' : '#6B2717',
+      q2opts: this.opts([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], 'f', a2, 'a2'),
+      q2done: !!a2, q2fbTitle: a2 === 'f' ? 'Exact ! +10 XP' : 'Attention !', q2fbBg: a2 === 'f' ? '#E3F5EA' : '#FDE8E4', q2fbFg: a2 === 'f' ? '#1D4A35' : '#6B2717',
+      notLast: !last || !a2, isLastReady: last && !!a2,
+      ctaLabel: blocked ? 'Réponds pour continuer' : 'Continuer',
+      ctaBg: blocked ? '#1C1F24' : '#2BD67B', ctaFg: blocked ? '#5E636C' : '#04200F',
+      next: () => { if (!blocked && i < 4) this.setState({ i: i + 1 }); },
+      prev: () => this.setState({ i: Math.max(0, i - 1) })
+    };
+  }
+}
+
+return Component;})();
+demarrer();
 </script>
 </body>
 </html>

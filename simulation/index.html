@@ -2,46 +2,91 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A0B0D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Simulation · Bourse</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Nunito:wght@700;800;900&amp;display=swap">
+<link rel="stylesheet" href="../commun/couleurs.css">
 <link rel="stylesheet" href="../commun/style.css">
-<link rel="stylesheet" href="../commun/noel.css">
-<style>
-
-</style>
 </head>
-<body>
-<template id="ecran">
-<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; color: #F2F3F5; display: flex; flex-direction: column">
-  <div style="padding: 38px 20px 0; display: flex; flex-direction: column; gap: 16px; flex-grow: 1">
-    <div style="display: flex; align-items: center; justify-content: space-between">
-      <h1 class="titre-page">Simulation</h1>
-      <span class="puce">Bientôt</span>
+<body data-racine="../" data-ecran="Simulation">
+<script src="../commun/navigation.js"></script>
+<!-- Menu Simulation : un modèle par version (V1 = A, V2 = B, V3 = C) -->
+<template id="tpl-V1Simulation">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; color: #F2F3F5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Simulation</span>
+    <div style="background: #14161A; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #2BD67B">EN PRÉPARATION</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #8D929B">Investis de l'argent fictif sur de vraies actions, sans aucun risque.</span>
     </div>
-    <div class="carte" style="display: flex; flex-direction: column; gap: 10px">
-      <span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15">Investis de l’argent fictif pour t’entraîner, sans risque.</span>
-      <span class="texte-doux" style="font-size: 14px; line-height: 1.5">Cet espace est en construction. Voici ce qui est prévu :</span>
-      <ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.45"><li style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 8px; height: 8px; margin-top: 7px; border-radius: 999px; background: #2BD67B; flex-shrink: 0"></span><span>Un portefeuille de départ en argent fictif</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 8px; height: 8px; margin-top: 7px; border-radius: 999px; background: #2BD67B; flex-shrink: 0"></span><span>Acheter et vendre des actions et des ETF</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 8px; height: 8px; margin-top: 7px; border-radius: 999px; background: #2BD67B; flex-shrink: 0"></span><span>Suivre la valeur de ton portefeuille au fil du temps</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span style="width: 8px; height: 8px; margin-top: 7px; border-radius: 999px; background: #2BD67B; flex-shrink: 0"></span><span>Comparer tes choix avec les notions vues dans Apprendre</span></li></ul>
-    </div>
-    <p class="texte-discret" style="font-size: 12px; line-height: 1.5; margin: 0; color: #8D929B">Page de départ : à remplacer par la discussion « Simulation » (dossier <b>simulation/</b>).</p>
   </div>
   <nav style="border-top: 1px solid #1C1F24; padding: 8px 8px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
-    <a href="../index.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>Apprendre</a>
-    <a href="index.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #2BD67B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Simulation</a>
-    <a href="../entretien/index.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Entretien</a>
-    <a href="../profil.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</a>
+    <a href="V1Accueil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>Apprendre</a>
+    <a href="Simulation.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #2BD67B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Simulation</a>
+    <a href="Entretien.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Entretien</a>
+    <a href="V1Profil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</a>
   </nav>
 </div>
 </template>
-<script src="../commun/config.js"></script>
+<template id="tpl-V2Simulation">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #F3F0FF; color: #1B1340; font-family: Nunito, sans-serif; display: flex; flex-direction: column">
+  <div style="flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <span style="font-family: Nunito, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Simulation</span>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #5B3DF5">EN PRÉPARATION</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #5C5780">Investis de l'argent fictif sur de vraies actions, sans aucun risque.</span>
+    </div>
+  </div>
+  <nav style="background: #FFFFFF; border-radius: 26px 26px 0 0; padding: 10px 12px 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="V2Accueil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; color: #5C5780"><span style="width: 48px; height: 34px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#5B3DF5" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Apprendre</a>
+    <a href="Simulation.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 900; color: #5B3DF5"><span style="width: 48px; height: 34px; border-radius: 12px; background: #EEEAFE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg></span>Simuler</a>
+    <a href="Entretien.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; color: #5C5780"><span style="width: 48px; height: 34px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5h8v2"/></svg></span>Entretien</a>
+    <a href="V2Profil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; color: #5C5780"><span style="width: 48px; height: 34px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profil</a>
+  </nav>
+</div>
+</template>
+<template id="tpl-V3Simulation">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; color: #F2F3F5; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="flex-grow: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Simulation</span>
+    <div style="background: #14161A; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #2BD67B">EN PRÉPARATION</span>
+      <span style="font-size: 15px; line-height: 1.5; color: #8D929B">Investis de l'argent fictif sur de vraies actions, sans aucun risque.</span>
+    </div>
+  </div>
+  <nav style="border-top: 1px solid #1C1F24; padding: 8px 8px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+    <a href="V3Accueil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>Apprendre</a>
+    <a href="Simulation.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #2BD67B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Simulation</a>
+    <a href="Entretien.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Entretien</a>
+    <a href="V3Profil.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8D929B; padding: 6px 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</a>
+  </nav>
+</div>
+</template>
 <script src="../commun/moteur.js"></script>
-<script src="../commun/noel.js"></script>
 <script>
-class Ecran extends Appli.Ecran {}
-Appli.monter(Ecran);
+/* Logique des écrans de cette page */
+CLS["V1Simulation"]=(function(){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component;})();
+CLS["V2Simulation"]=(function(){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component;})();
+CLS["V3Simulation"]=(function(){
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component;})();
+demarrer();
 </script>
 </body>
 </html>

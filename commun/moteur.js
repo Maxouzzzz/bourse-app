@@ -1,143 +1,179 @@
-/* ==========================================================================
-   commun/moteur.js — moteur de rendu des écrans et mise à l'échelle
-   ⚠️ Fichier commun : prévenir les autres avant de le modifier (voir README).
+/* Moteur des écrans : lit les modèles <template id="tpl-…">, remplace les {{ … }},
+   gère <sc-if>, <sc-for>, onClick, la version choisie et la mise à l'échelle.
+   Chaque page déclare ses écrans avec CLS["V1Nom"] = classe, puis appelle demarrer(). */
+const CLS = {};
+let render = () => {};
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(p) { const n = typeof p === 'function' ? p(this.state, this.props) : p; this.state = Object.assign({}, this.state, n); render(); }
+  forceUpdate() { render(); }
+}
+const WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
+const stage = document.getElementById('stage');
+const frame = document.getElementById('frame');
+const select = document.getElementById('screen');
+const segBtns = document.querySelectorAll('.seg button');
 
-   Chaque page contient :
-     <template id="ecran"> … le HTML de l'écran (390 × 844 px) … </template>
-     <script> class Ecran extends Appli.Ecran { valeurs() { return {…}; } }
-              Appli.monter(Ecran); </script>
+let version = 'A', current = null, inst = null;
+try { const v = localStorage.getItem('proto-version'); if (v === 'A' || v === 'B' || v === 'C' || v === 'D') version = v; } catch (e) {}
 
-   Dans le modèle :
-     {{ nom }}                → valeur renvoyée par valeurs() (chemin à points : {{ carte.titre }})
-     <sc-if value="{{ x }}">  → affiché seulement si x est vrai
-     <sc-for list="{{ liste }}" as="el"> → répété pour chaque élément ({{ el.nom }}, {{ $index }})
-     onClick="{{ action }}"   → action = fonction renvoyée par valeurs()
-   Pour redessiner l'écran : this.setState({ … }).
-   Pas de calcul dans {{ }} : calculez dans valeurs() et renvoyez le résultat.
-   ========================================================================== */
-(function () {
-  'use strict';
-  const RACINE = new URL('..', document.currentScript.src).href;
-  const PLEIN = /^\s*\{\{([^}]+)\}\}\s*$/;
-  const apresRendu = [];
-
-  class Ecran {
-    constructor(props) { this.props = props || {}; this.state = {}; }
-    setState(p) {
-      const n = typeof p === 'function' ? p(this.state, this.props) : p;
-      this.state = Object.assign({}, this.state, n);
-      rendre();
+function lookup(path, scopes) {
+  path = path.trim();
+  if (path === 'true') return true;
+  if (path === 'false') return false;
+  if (path === 'null') return null;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  if (/^(['"]).*\1$/.test(path)) return path.slice(1, -1);
+  const parts = path.split('.');
+  for (const s of scopes) {
+    if (s && Object.prototype.hasOwnProperty.call(s, parts[0])) {
+      let v = s[parts[0]];
+      for (let i = 1; i < parts.length; i++) v = v == null ? undefined : v[parts[i]];
+      return v;
     }
-    forceUpdate() { rendre(); }
-    valeurs() { return {}; }
-    // compatibilité avec les maquettes d'origine
-    renderVals() { return this.valeurs(); }
   }
+  return undefined;
+}
+function interp(str, scopes) {
+  return str.replace(/\{\{([^}]+)\}\}/g, (m, p) => { const v = lookup(p, scopes); return v == null ? '' : String(v); });
+}
+function build(node, scopes, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scopes))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') {
+    const raw = node.getAttribute('value') || '';
+    const m = raw.match(WHOLE);
+    if (m ? lookup(m[1], scopes) : raw) for (const c of node.childNodes) build(c, scopes, out);
+    return;
+  }
+  if (tag === 'sc-for') {
+    const m = (node.getAttribute('list') || '').match(WHOLE);
+    const list = (m ? lookup(m[1], scopes) : []) || [];
+    const as = node.getAttribute('as') || 'item';
+    list.forEach((it, i) => { const sc = [{ [as]: it, $index: i }].concat(scopes); for (const c of node.childNodes) build(c, sc, out); });
+    return;
+  }
+  const el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml'
+    ? document.createElementNS(node.namespaceURI, tag) : document.createElement(tag);
+  for (const a of node.attributes) {
+    const name = a.name;
+    if (name.indexOf('hint-') === 0) continue;
+    const m = a.value.match(WHOLE);
+    if (name.indexOf('on') === 0 && m) {
+      const fn = lookup(m[1], scopes);
+      if (typeof fn === 'function') el.addEventListener(name.slice(2).toLowerCase(), fn);
+      continue;
+    }
+    const v = m ? lookup(m[1], scopes) : interp(a.value, scopes);
+    if (v === false || v == null) continue;
+    if (tag === 'a' && name === 'href') {
+      const target = String(v);
+      if (/\.dc\.html$/.test(target)) el.setAttribute('data-go', target.replace(/^.*\//, '').replace('.dc.html', ''));
+      el.setAttribute('role', 'link');
+      el.setAttribute('tabindex', '0');
+      continue;
+    }
+    try { el.setAttribute(name, String(v)); } catch (e) {}
+  }
+  for (const c of node.childNodes) build(c, scopes, el);
+  out.appendChild(el);
+}
+render = () => {
+  if (!inst) return;
+  let vals = {};
+  try { vals = inst.renderVals() || {}; } catch (e) { console.error(e); }
+  const tpl = document.getElementById('tpl-' + current);
+  const frag = document.createDocumentFragment();
+  for (const c of tpl.content.childNodes) build(c, [vals], frag);
+  stage.replaceChildren(frag);
+};
 
-  function chercher(chemin, portees) {
-    chemin = chemin.trim();
-    if (chemin === 'true') return true;
-    if (chemin === 'false') return false;
-    if (chemin === 'null') return null;
-    if (/^-?\d+(\.\d+)?$/.test(chemin)) return Number(chemin);
-    const parts = chemin.split('.');
-    for (const p of portees) {
-      if (p && Object.prototype.hasOwnProperty.call(p, parts[0])) {
-        let v = p[parts[0]];
-        for (let i = 1; i < parts.length; i++) v = v == null ? undefined : v[parts[i]];
-        return v;
-      }
-    }
-    return undefined;
-  }
-  function remplir(txt, portees) {
-    return txt.replace(/\{\{([^}]+)\}\}/g, (m, c) => { const v = chercher(c, portees); return v == null ? '' : String(v); });
-  }
-  function construire(noeud, portees, sortie) {
-    if (noeud.nodeType === 3) { sortie.appendChild(document.createTextNode(remplir(noeud.nodeValue, portees))); return; }
-    if (noeud.nodeType !== 1) return;
-    const tag = noeud.localName;
-    if (tag === 'sc-if') {
-      const brut = noeud.getAttribute('value') || '';
-      const m = brut.match(PLEIN);
-      if (m ? chercher(m[1], portees) : brut) for (const c of noeud.childNodes) construire(c, portees, sortie);
-      return;
-    }
-    if (tag === 'sc-for') {
-      const m = (noeud.getAttribute('list') || '').match(PLEIN);
-      const liste = (m ? chercher(m[1], portees) : []) || [];
-      const nom = noeud.getAttribute('as') || 'item';
-      liste.forEach((el, i) => { const p = [{ [nom]: el, $index: i }].concat(portees); for (const c of noeud.childNodes) construire(c, p, sortie); });
-      return;
-    }
-    const el = noeud.namespaceURI && noeud.namespaceURI !== 'http://www.w3.org/1999/xhtml'
-      ? document.createElementNS(noeud.namespaceURI, tag) : document.createElement(tag);
-    for (const a of noeud.attributes) {
-      if (a.name.indexOf('hint-') === 0) continue;
-      const m = a.value.match(PLEIN);
-      if (a.name.indexOf('on') === 0 && m) {
-        const fn = chercher(m[1], portees);
-        if (typeof fn === 'function') el.addEventListener(a.name.slice(2).toLowerCase(), fn);
-        continue;
-      }
-      const v = m ? chercher(m[1], portees) : remplir(a.value, portees);
-      if (v === false || v == null) continue;
-      try { el.setAttribute(a.name, String(v)); } catch (e) { /* attribut invalide ignoré */ }
-    }
-    for (const c of noeud.childNodes) construire(c, portees, el);
-    sortie.appendChild(el);
-  }
+/* Affiche un écran de cette page, ou ouvre la page qui le contient. */
+function go(name) {
+  name = nomComplet(name);
+  if (!CLS[name]) { allerPage(nomBase(name)); return; }
+  current = name;
+  inst = new CLS[name](Object.assign({}, PROPS[name] || {}));
+  render();
+  if (version !== 'D' || !EST_ACCUEIL) select.value = name;
+  window.scrollTo(0, 0);
+}
 
-  let instance = null, modele = null, ecran = null, scene = null, cadre = null;
-  function rendre() {
-    if (!instance) return;
-    let vals = {};
-    try { vals = instance.renderVals() || {}; } catch (e) { console.error(e); }
-    const frag = document.createDocumentFragment();
-    for (const c of modele.content.childNodes) construire(c, [vals], frag);
-    ecran.replaceChildren(frag);
-    apresRendu.forEach(fn => { try { fn(ecran); } catch (e) { console.error(e); } });
-  }
-  function ajuster() {
-    const s = innerWidth <= 500 ? innerWidth / 390 : Math.min(1, (innerHeight - 32) / 844);
-    cadre.style.width = (390 * s) + 'px';
-    cadre.style.height = (844 * s) + 'px';
-    scene.style.transform = 'scale(' + s + ')';
-  }
+function menuEcrans(v) {
+  select.innerHTML = SCREENS[v === 'D' ? 'A' : v].map(([n, label]) => '<option value="' + n + '">' + label + '</option>').join('');
+}
 
-  function monter(Classe, options) {
-    options = options || {};
-    modele = document.querySelector(options.modele || '#ecran');
-    cadre = document.createElement('div'); cadre.className = 'cadre';
-    scene = document.createElement('div'); scene.className = 'scene';
-    ecran = document.createElement('div'); ecran.className = 'ecran';
-    const defi = document.createElement('div'); defi.className = 'couche-defi';
-    const intro = document.createElement('div'); intro.className = 'couche-intro';
-    scene.append(ecran, defi, intro); cadre.append(scene);
-    document.body.prepend(cadre);
-    instance = new Classe(Object.assign({}, options.props || {}));
-    rendre();
-    ajuster();
-    new ResizeObserver(ajuster).observe(document.body);
-    return instance;
+function setVersion(v, auDemarrage) {
+  version = v;
+  try { localStorage.setItem('proto-version', v); } catch (e) {}
+  segBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  if (!EST_ACCUEIL) {
+    if (v === 'D') { allerPage('Accueil'); return; }
+    menuEcrans(v);
+    go(ECRAN_PAGE);
+    return;
   }
+  introSel.value = introChoice[v];
+  defiSel.disabled = v === 'D';
+  if (v === 'D') {
+    go('V1Accueil');
+    select.innerHTML = OB_STEPS.map((n, k) => '<option value="' + n + '">' + OB_LABELS[k] + '</option>').join('');
+    select.value = 'welcome';
+    playSplash();
+    return;
+  }
+  onboard.replaceChildren(); OB = null; clearTimeout(obTimer);
+  menuEcrans(v);
+  go('Accueil');
+  if (!auDemarrage || !introDejaVue()) playSplash();
+}
 
-  window.Appli = {
-    Ecran,
-    monter,
-    rafraichir: () => rendre(),
-    racine: RACINE,
-    lien: (chemin) => new URL(chemin, RACINE).href,
-    surRendu: (fn) => { apresRendu.push(fn); if (ecran) fn(ecran); },
-    couche: (nom) => scene && scene.querySelector('.couche-' + nom),
-    estNoel() {
-      const s = (window.CONFIG && CONFIG.saison) || 'auto';
-      if (s === 'noel') return true;
-      if (s === 'normal') return false;
-      const d = new Date(), m = d.getMonth(), j = d.getDate();
-      return m === 11 || (m === 10 && j >= 15) || (m === 0 && j <= 6);
-    }
-  };
-  // Les maquettes d'origine utilisent le nom DCLogic : on le garde comme alias.
-  window.DCLogic = Ecran;
-})();
+function ouvrirLien(a) {
+  const cible = a.getAttribute('data-go');
+  if (cible === 'Defi') {
+    if (typeof showDaily !== 'function') { allerPage('Accueil'); return; }
+    djClear(); daily.replaceChildren(); showDaily(true); return;
+  }
+  go(cible);
+}
+stage.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  ouvrirLien(a);
+});
+stage.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  ouvrirLien(a);
+});
+segBtns.forEach(b => b.addEventListener('click', () => setVersion(b.dataset.v)));
+select.addEventListener('change', () => {
+  if (version !== 'D' || !EST_ACCUEIL) { go(select.value); return; }
+  clearTimeout(splashTimer); splash.replaceChildren(); djTimers.forEach(clearTimeout);
+  const want = select.value;
+  if (!OB) obStart();
+  obGoto(want); if (want === 'plan') OB.ready = false; obRender();
+});
+
+function fit() {
+  const bar = document.querySelector('.bar').offsetHeight;
+  const s = innerWidth <= 500 ? innerWidth / 390 : Math.min(1, (innerHeight - bar - 40) / 844, (innerWidth - 24) / 390);
+  frame.style.width = (390 * s) + 'px';
+  frame.style.height = (844 * s) + 'px';
+  ['stage', 'splash', 'daily', 'onboard'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.transform = 'scale(' + s + ')';
+  });
+}
+
+/* À appeler en dernier dans chaque page, une fois ses écrans déclarés. */
+function demarrer() {
+  if (!EST_ACCUEIL && version === 'D') version = 'A';
+  setVersion(version, true);
+  fit();
+  new ResizeObserver(fit).observe(document.body);
+}
