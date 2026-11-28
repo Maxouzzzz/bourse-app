@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0B0D">
+<title>Apprendre · Carte de cours · Bourse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../commun/style.css">
+<link rel="stylesheet" href="../commun/noel.css">
+<style>
+
+</style>
+</head>
+<body>
+<template id="ecran">
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0A0B0D; font-family: Inter, system-ui, sans-serif; color: #F2F3F5; display: flex; flex-direction: column; padding: 38px 20px 28px; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="../index.html" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 999px; background: #14161A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; flex-grow: 1">
+      <sc-for list="{{segments}}" as="seg" hint-placeholder-count="8"><div style="height: 4px; border-radius: 999px; background: {{seg.color}}"></div></sc-for>
+    </div>
+    <span style="font-size: 13px; font-weight: 600; color: #8D929B; font-variant-numeric: tabular-nums">{{step}}/8</span>
+  </div>
+
+  <div style="position: relative; flex-grow: 1">
+    <div style="position: absolute; left: 24px; right: 24px; top: 24px; bottom: 0; border-radius: 28px; background: #1C1F24"></div>
+    <div style="position: absolute; left: 12px; right: 12px; top: 12px; bottom: 12px; border-radius: 28px; background: #2A2D33"></div>
+    <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 24px; border-radius: 28px; background: #F6F4EF; color: #0A0B0D; overflow: hidden; display: flex; flex-direction: column">
+
+      <sc-if value="{{isSchema1}}" hint-placeholder-val="{{ true }}">
+        <div style="height: 200px; flex-shrink: 0; background: #D9F5E5; display: flex; align-items: center; justify-content: center">
+          <svg width="270" height="160" viewBox="0 0 270 160" role="img" aria-label="Une entreprise découpée en 1 000 000 de parts, dont 100 t'appartiennent">
+            <defs><pattern id="sqA" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="18" height="18" rx="4" fill="#A9E8C5"/></pattern></defs>
+            <rect x="0" y="30" width="198" height="110" fill="url(#sqA)"/>
+            <rect x="156" y="52" width="18" height="18" rx="4" fill="#0A0B0D"/>
+            <path d="M174 52 C 192 30, 206 22, 216 20" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round"/>
+            <rect x="206" y="4" width="64" height="28" rx="14" fill="#0A0B0D"/><text x="238" y="23" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#2BD67B">ta part</text>
+            <text x="0" y="156" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1D4A35">L'entreprise = toutes les cases</text>
+          </svg>
+        </div>
+        <div style="padding: 20px 22px 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #16734C; background: #D9F5E5; padding: 4px 8px; border-radius: 6px">SCHÉMA</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em">Une action, c'est une petite part d'entreprise</span>
+          <span style="font-size: 15px; line-height: 1.5; color: #3A3F47">En l'achetant, tu deviens <b style="color: #0A0B0D">actionnaire</b> : propriétaire d'un petit morceau de la société.</span>
+          <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #3A3F47; border-top: 1px solid #E2DED5; padding-top: 10px; font-variant-numeric: tabular-nums">
+            <span style="display: flex; justify-content: space-between"><span>Actions au total</span><span>1 000 000</span></span>
+            <span style="display: flex; justify-content: space-between"><span>Tes actions</span><span>100</span></span>
+            <span style="display: flex; justify-content: space-between; font-weight: 700; color: #0A0B0D"><span>Ta part</span><span style="color: #16734C">0,01 %</span></span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isQ1}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">QUESTION</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">Une entreprise a 1 000 actions. Tu en possèdes 10. Quelle part de l'entreprise as-tu ?</span>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+            <sc-for list="{{q1opts}}" as="o" hint-placeholder-count="3">
+              <button type="button" onClick="{{o.pick}}" style="height: 56px; padding: 0 16px; border-radius: 14px; border: 2px solid {{o.border}}; background: {{o.bg}}; color: #0A0B0D; font-size: 17px; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 12px"><span style="width: 26px; height: 26px; border-radius: 8px; background: #EDEAE3; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{o.letter}}</span>{{o.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{q1done}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 14px; line-height: 1.5; border-radius: 12px; padding: 12px 14px; background: {{q1fbBg}}; color: {{q1fbFg}}"><b>{{q1fbTitle}}</b> 10 ÷ 1 000 = 0,01, soit 1 % de l'entreprise.</span>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isGraph}}" hint-placeholder-val="{{ false }}">
+        <div style="height: 210px; flex-shrink: 0; background: #E6E2FD; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+          <svg width="100%" height="110" viewBox="0 0 310 110" preserveAspectRatio="none" role="img" aria-label="Le cours monte quand les acheteurs sont plus nombreux">
+            <path d="M0 92 L30 88 L60 94 L90 80 L120 84 L150 70 L180 74 L210 54 L240 58 L270 36 L310 22 L310 110 L0 110 Z" fill="#CFC8FB"/>
+            <path d="M0 92 L30 88 L60 94 L90 80 L120 84 L150 70 L180 74 L210 54 L240 58 L270 36 L310 22" fill="none" stroke="#3B2BB8" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="306" cy="23" r="5" fill="#3B2BB8" stroke="#E6E2FD" stroke-width="2"/>
+          </svg>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 11px; font-weight: 700">
+            <span style="display: flex; flex-direction: column; gap: 4px; color: #16734C">ACHETEURS<span style="height: 12px; border-radius: 3px; background: #BCE9D0"><span style="display: block; width: 85%; height: 12px; border-radius: 3px; background: #1F9D63"></span></span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px; color: #B5321C">VENDEURS<span style="height: 12px; border-radius: 3px; background: #F7D0C8"><span style="display: block; width: 35%; height: 12px; border-radius: 3px; background: #E5482B"></span></span></span>
+          </div>
+        </div>
+        <div style="padding: 18px 22px 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #3B2BB8; background: #E6E2FD; padding: 4px 8px; border-radius: 6px">GRAPHIQUE</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em">Pourquoi le prix bouge ?</span>
+          <span style="font-size: 15px; line-height: 1.5; color: #3A3F47">Le cours suit l'<b style="color: #0A0B0D">offre et la demande</b>. Plus d'acheteurs que de vendeurs : il monte. L'inverse : il baisse.</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isSchema2}}" hint-placeholder-val="{{ false }}">
+        <div style="height: 200px; flex-shrink: 0; background: #FCEBCB; display: flex; align-items: center; justify-content: center">
+          <svg width="290" height="160" viewBox="0 0 290 160" role="img" aria-label="Schéma : ton action rapporte par la plus-value et par le dividende">
+            <rect x="0" y="6" width="104" height="30" rx="15" fill="#1F9D63"/><circle cx="19" cy="21" r="9" fill="#FFFFFF"/><path d="M14 24 L18 20 L20.5 22.5 L24.5 18" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 18 H24.5 V21" fill="none" stroke="#1F9D63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">plus-value</text>
+            <rect x="186" y="6" width="104" height="30" rx="15" fill="#A86A06"/><circle cx="203" cy="21" r="7" fill="#F5A524" stroke="#FFF1D6" stroke-width="2"/><text x="250" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">dividende</text>
+            <path d="M122 104 C 122 74, 52 78, 52 46" fill="none" stroke="#1F9D63" stroke-width="3" stroke-linecap="round"/><path d="M45 52 L52 44 L59 52" fill="none" stroke="#1F9D63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M168 104 C 168 74, 238 78, 238 46" fill="none" stroke="#A86A06" stroke-width="3" stroke-linecap="round"/><path d="M231 52 L238 44 L245 52" fill="none" stroke="#A86A06" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="95" y="104" width="100" height="48" rx="14" fill="#0A0B0D"/><text x="145" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#F2F3F5">Ton action</text>
+          </svg>
+        </div>
+        <div style="padding: 20px 22px 0; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #16734C; background: #D9F5E5; padding: 4px 8px; border-radius: 6px">SCHÉMA</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em">Deux façons de gagner</span>
+          <span style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #3A3F47"><span><b style="color: #0A0B0D">Plus-value</b> : tu revends plus cher que ton prix d'achat.</span><span><b style="color: #0A0B0D">Dividende</b> : l'entreprise te verse une part de ses bénéfices.</span></span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isQ2}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px 22px 0; display: flex; flex-direction: column; gap: 14px">
+          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #1F4FB8; background: #DCE8FF; padding: 4px 8px; border-radius: 6px">VRAI OU FAUX</span>
+          <span style="font-family: 'Inter Tight', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em">« Une fois achetée, une action ne peut que prendre de la valeur. »</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px">
+            <sc-for list="{{q2opts}}" as="o" hint-placeholder-count="2">
+              <button type="button" onClick="{{o.pick}}" style="height: 64px; border-radius: 14px; border: 2px solid {{o.border}}; background: {{o.bg}}; color: #0A0B0D; font-size: 18px; font-weight: 700">{{o.label}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{q2done}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 14px; line-height: 1.5; border-radius: 12px; padding: 12px 14px; background: {{q2fbBg}}; color: {{q2fbFg}}"><b>{{q2fbTitle}}</b> C'est faux : le prix peut aussi baisser, et tu peux perdre une partie de ta mise.</span>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px">
+    <button type="button" onClick="{{prev}}" aria-label="Carte précédente" style="width: 56px; height: 56px; border-radius: 999px; border: 0; background: #14161A; color: #F2F3F5; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{next}}" style="flex-grow: 1; height: 56px; border-radius: 999px; border: 0; background: {{ctaBg}}; color: {{ctaFg}}; font-size: 16px; font-weight: 700">{{ctaLabel}}</button>
+    </sc-if>
+    <sc-if value="{{isLastReady}}" hint-placeholder-val="{{ false }}">
+      <a href="index.html" style="flex-grow: 1; height: 56px; border-radius: 999px; background: #F6F4EF; color: #0A0B0D; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">Terminer le chapitre</a>
+    </sc-if>
+  </div>
+</div>
+</template>
+<script src="../commun/config.js"></script>
+<script src="../commun/moteur.js"></script>
+<script src="../commun/noel.js"></script>
+<script>
+class Ecran extends Appli.Ecran {
+  constructor(p) { super(p); this.state = { i: 0, a1: null, a2: null }; }
+  opts(list, good, picked, key) {
+    return list.map((o) => {
+      let bg = '#FFFFFF', border = '#E2DED5';
+      if (picked && o.id === good) { bg = '#E3F5EA'; border = '#1F9D63'; }
+      else if (picked === o.id) { bg = '#FDE8E4'; border = '#E5482B'; }
+      return { ...o, bg, border, pick: () => { if (!picked) this.setState({ [key]: o.id }); } };
+    });
+  }
+  renderVals() {
+    const { i, a1, a2 } = this.state;
+    const step = 3 + i;
+    const segments = [];
+    for (let k = 1; k <= 8; k++) segments.push({ color: k <= step ? '#2BD67B' : '#24272D' });
+    const blocked = (i === 1 && !a1) || (i === 4 && !a2);
+    const last = i === 4;
+    return {
+      step, segments,
+      isSchema1: i === 0, isQ1: i === 1, isGraph: i === 2, isSchema2: i === 3, isQ2: i === 4,
+      q1opts: this.opts([{ id: 'a', letter: 'A', label: '0,1 %' }, { id: 'b', letter: 'B', label: '1 %' }, { id: 'c', letter: 'C', label: '10 %' }], 'b', a1, 'a1'),
+      q1done: !!a1, q1fbTitle: a1 === 'b' ? 'Bien vu ! +10 XP' : 'Pas tout à fait.', q1fbBg: a1 === 'b' ? '#E3F5EA' : '#FDE8E4', q1fbFg: a1 === 'b' ? '#1D4A35' : '#6B2717',
+      q2opts: this.opts([{ id: 'v', label: 'Vrai' }, { id: 'f', label: 'Faux' }], 'f', a2, 'a2'),
+      q2done: !!a2, q2fbTitle: a2 === 'f' ? 'Exact ! +10 XP' : 'Attention !', q2fbBg: a2 === 'f' ? '#E3F5EA' : '#FDE8E4', q2fbFg: a2 === 'f' ? '#1D4A35' : '#6B2717',
+      notLast: !last || !a2, isLastReady: last && !!a2,
+      ctaLabel: blocked ? 'Réponds pour continuer' : 'Continuer',
+      ctaBg: blocked ? '#1C1F24' : '#2BD67B', ctaFg: blocked ? '#5E636C' : '#04200F',
+      next: () => { if (!blocked && i < 4) this.setState({ i: i + 1 }); },
+      prev: () => this.setState({ i: Math.max(0, i - 1) })
+    };
+  }
+}
+
+Appli.monter(Ecran);
+</script>
+</body>
+</html>

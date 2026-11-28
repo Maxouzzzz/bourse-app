@@ -1,0 +1,17 @@
+/* ==========================================================================
+   commun/noel.css — décorations de Noël (neige, guirlande, vapeur des tasses)
+   Activées ou non par CONFIG.saison (commun/config.js).
+   ========================================================================== */
+.xmas-snow{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:40}
+.xmas-snow i{position:absolute;top:-24px;display:block;animation-name:xfall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.xmas-snow b{display:block;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0,#FFFFFF 38%,rgba(255,255,255,.55) 58%,rgba(255,255,255,0) 72%);animation-name:xsway;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes xfall{from{transform:translateY(0)}to{transform:translateY(900px)}}
+@keyframes xsway{from{transform:translateX(calc(var(--amp) * -1))}to{transform:translateX(var(--amp))}}
+.xmas-garland{position:absolute;left:0;top:0;pointer-events:none;z-index:41}
+.tw1{animation:xtw 1.8s ease-in-out infinite}.tw2{animation:xtw 1.8s ease-in-out .9s infinite}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.xmas-snow i,.xmas-snow b,.tw1,.tw2{animation:none}}
+
+.steam{animation:xsteam 2.4s ease-in-out infinite}.steam.s2{animation-delay:-1.2s}
+@keyframes xsteam{0%{opacity:0;transform:translateY(1.5px)}35%{opacity:.95}100%{opacity:0;transform:translateY(-2.5px)}}
+@media (prefers-reduced-motion:reduce){.steam{animation:none}}

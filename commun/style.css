@@ -1,0 +1,64 @@
+/* ==========================================================================
+   commun/style.css — base partagée par toutes les pages
+   Couleurs, typographie et cadre « téléphone ».
+   ⚠️ Fichier commun : prévenir les autres avant de le modifier (voir README).
+   ========================================================================== */
+
+:root {
+  /* Fonds */
+  --fond: #0A0B0D;          /* fond de l'appli */
+  --surface: #14161A;       /* cartes */
+  --surface-2: #1C1F24;     /* cartes en relief, séparateurs */
+  --bord: #24272D;
+  /* Texte */
+  --texte: #F2F3F5;
+  --texte-doux: #A9AEB6;
+  --texte-discret: #8D929B;
+  /* Couleurs de marque */
+  --vert: #2BD67B;          /* hausse, actions principales */
+  --vert-fonce: #04200F;    /* texte sur fond vert */
+  --rouge: #FF5A3C;         /* baisse, erreurs */
+  --orange: #F5A524;        /* série, mises en avant */
+  --violet: #8B7CF6;        /* questions */
+  --bleu: #4C8DFF;
+  --creme: #F6F4EF;         /* cartes de cours claires */
+  --or: #F5C451;            /* Noël */
+  /* Typo */
+  --police: Inter, system-ui, -apple-system, sans-serif;
+  --police-titre: 'Inter Tight', Inter, sans-serif;
+  /* Rayons */
+  --rayon-carte: 20px;
+  --rayon-bouton: 999px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #050608; }
+body { font-family: var(--police); color: var(--texte); -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .9; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--vert); outline-offset: 2px; }
+
+/* Cadre : chaque écran est dessiné en 390 × 844 px puis mis à l'échelle
+   par commun/moteur.js pour remplir la largeur du téléphone. */
+.cadre { position: relative; margin: 0 auto; overflow: hidden; background: var(--fond); }
+.scene { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; }
+.ecran { position: absolute; inset: 0; }
+.couche-defi, .couche-intro { position: absolute; inset: 0; }
+.couche-defi { z-index: 25; }
+.couche-intro { z-index: 30; }
+.couche-defi:empty, .couche-intro:empty { display: none; }
+@media (min-width: 501px) {
+  body { padding: 16px 0; }
+  .cadre { border-radius: 32px; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); }
+}
+
+/* Composants simples, pour les nouvelles pages */
+.carte { background: var(--surface); border-radius: var(--rayon-carte); padding: 16px; }
+.titre-page { font-family: var(--police-titre); font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+.titre-section { font-family: var(--police-titre); font-size: 18px; font-weight: 700; margin: 0; }
+.texte-doux { color: var(--texte-doux); }
+.puce { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #0F2A1B; color: var(--vert); }
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border: 0; border-radius: var(--rayon-bouton); font-size: 16px; font-weight: 700; }
+.bouton-principal { background: var(--vert); color: var(--vert-fonce); }
+.bouton-secondaire { background: var(--surface-2); color: var(--texte); }
