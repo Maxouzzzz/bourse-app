@@ -25,20 +25,36 @@ function djSnow() {
   return h + '</div>';
 }
 const LOGO_SVG = '<svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><path d="M21 40 C27 34, 32 31, 38 31 C48 31, 54 39, 58 50 C62 62, 68 74, 78 80 C84 83, 91 84, 98 88 M96 77 L98 88 L87 90" fill="none" stroke="#FF5A3C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 87 C30 83, 38 73, 46 63 L52 56 L64 67 L98 31 M86 31 H99 V44" fill="none" stroke="#2BD67B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function djDate() {
-  const d = new Date();
-  const long = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const short = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }).toUpperCase();
-  return [long.charAt(0).toUpperCase() + long.slice(1), short];
-}
-function djXmasDate() {
-  const n = new Date();
-  const x = new Date(n.getFullYear(), 11, 25);
+const DD_ACC = { A: '#2BD67B', B: '#5B3DF5', C: '#2BD67B' };
+const DD_RED = { A: '#FF5A3C', B: '#E5482B', C: '#FF3B2F' };
+const ddStyle = 'grand';
+function djXmasLeft() {
+  const n = new Date(), x = new Date(n.getFullYear(), 11, 25);
   if (n > x && n.getDate() !== 25) x.setFullYear(n.getFullYear() + 1);
   const days = Math.ceil((new Date(x.getFullYear(), x.getMonth(), x.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
-  const tree = '<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M7 0 L1 7 H4 L0 12 H14 L10 7 H13 Z" fill="#1E9E57"/><rect x="6" y="12" width="2" height="4" fill="#7A4A26"/><circle cx="7" cy="1" r="1.4" fill="#E0251B"/></svg>';
-  const d = n.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-  return tree + d.charAt(0).toUpperCase() + d.slice(1) + ' · ' + (days === 0 ? 'Joyeux Noël !' : 'Noël dans ' + days + ' jour' + (days > 1 ? 's' : ''));
+  return days === 0 ? 'Joyeux Noël !' : 'Noël dans ' + days + ' jour' + (days > 1 ? 's' : '');
+}
+function djDateHTML() {
+  const d = new Date(), acc = DD_ACC[version] || '#2BD67B', X = version === 'C';
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const wd = d.toLocaleDateString('fr-FR', { weekday: 'long' });
+  const mo = d.toLocaleDateString('fr-FR', { month: 'long' });
+  const dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0');
+  const full = cap(d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+  const sr = '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + full + '</span>';
+  let cls = ddStyle, h;
+  if (ddStyle === 'ligne') {
+    const short = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+    h = '<span class="bar" style="background:' + acc + '"></span><span style="display:flex;flex-direction:column;gap:4px"><span aria-hidden="true">' + short + '</span>' + (X ? '<span class="sub muted">' + djXmasLeft() + '</span>' : '') + '</span>';
+  } else if (ddStyle === 'seance') {
+    h = '<span class="dot" style="background:' + acc + ';--dc:' + acc + '80"></span><span style="display:flex;flex-direction:column;gap:4px"><span aria-hidden="true">Séance du <span style="font-weight:800">' + dd + '/' + mm + '</span></span>' + (X ? '<span class="muted" style="font-size:20px;font-weight:600">' + djXmasLeft() + '</span>' : '') + '</span>';
+  } else if (ddStyle === 'grand') {
+    h = '<span class="n" aria-hidden="true" style="--dc:' + (DD_RED[version] || '#FF5A3C') + '">' + d.getDate() + '</span><span class="t" aria-hidden="true"><span>' + cap(mo) + '</span><span class="muted">' + (X ? djXmasLeft() : cap(wd)) + '</span></span>';
+  } else {
+    cls = 'chiffres';
+    h = '<span class="n" aria-hidden="true" style="color:' + acc + '">' + dd + '.' + mm + '</span><span class="t" aria-hidden="true"><span>' + cap(wd) + '</span><span class="muted">' + (X ? djXmasLeft() : d.getFullYear()) + '</span></span>';
+  }
+  return ['dd-' + cls, h + sr];
 }
 function djClear() { djTimers.forEach(clearTimeout); djTimers = []; }
 function djClose() {
@@ -59,7 +75,7 @@ function djFront(type, state) {
   const rule = '<span class="dj-rule" style="background:' + (type === 'rev' ? (version !== 'B' ? '#2BD67B' : '#5B3DF5') : ink) + '"></span>';
   let body = '';
   if (type === 'mot') {
-    body = '<div class="dj-head">' + tag('MOT DU JOUR') + '<span class="dj-day">' + ref + '</span></div>' +
+    body = '<div class="dj-head">' + tag('MOT DU JOUR') + '</div>' +
       '<h2 class="dj-h" style="font-size:46px">Dividende</h2>' + rule +
       '<p class="dj-p">Part des bénéfices qu’une entreprise reverse à ses actionnaires, en général une à quatre fois par an.</p>' +
       '<div class="dj-box" style="background:rgba(0,0,0,.1)"><b>Exemple</b> : ' + (X ? 'l’atelier du Père Noël partage ses bénéfices entre ses 100 lutins actionnaires : chacun reçoit 2 cadeaux. C’est leur dividende !' : '2 € par action × 50 actions = 100 € versés sur ton compte.') + '</div>' +
@@ -67,7 +83,7 @@ function djFront(type, state) {
       '<span class="dj-foot">Vu dans le chapitre 1.3 · Qu’est-ce qu’une action ?</span>';
   } else if (type === 'rev') {
     const opts = X ? [['a', '23 sucres d’orge'], ['b', '60 sucres d’orge'], ['c', '6 sucres d’orge']] : [['a', '23 €'], ['b', '60 €'], ['c', '6,67 €']];
-    body = '<div class="dj-head">' + tag('RÉVISION') + '<span class="dj-day">' + ref + '</span></div>' +
+    body = '<div class="dj-head">' + tag('RÉVISION') + '</div>' +
       '<h2 class="dj-h" style="font-size:22px;line-height:1.18">' + (X ? 'L’atelier du Père Noël verse 3 sucres d’orge par action. Tu as 20 actions. Combien en reçois-tu ?' : 'Une entreprise verse un dividende de 3 € par action. Tu as 20 actions. Combien touches-tu ?') + '</h2>' + rule +
       '<div style="display:flex;flex-direction:column;gap:8px">' + opts.map(([id, l]) => {
         let st = 'background:rgba(0,0,0,.06);color:' + ink;
@@ -78,7 +94,7 @@ function djFront(type, state) {
       (state ? '<div class="dj-box dj-fb" style="background:' + (state === 'b' ? '#E3F5EA;color:#1D4A35' : '#FDE8E4;color:#6B2717') + '"><b>' + (state === 'b' ? 'Exact ! +10 XP' : 'Pas tout à fait.') + '</b> ' + (X ? 'Le dividende est versé pour chaque action : 3 × 20 = 60&nbsp;sucres d’orge.' : 'Le dividende est versé pour chaque action : 3&nbsp;€ × 20&nbsp;actions = 60&nbsp;€.') + '</div>' : '') +
       (state ? '' : '<span class="dj-foot">D’après la carte « Deux façons de gagner ».</span>');
   } else {
-    body = '<div class="dj-head">' + tag('ACTUALITÉ') + '<span class="dj-day">' + ref + '</span></div>' +
+    body = '<div class="dj-head">' + tag('ACTUALITÉ') + '</div>' +
       '<h2 class="dj-h" style="font-size:25px;line-height:1.15">' + (X ? 'Juste avant Noël, la banque centrale baisse ses taux. Les actions ont plutôt tendance à…' : 'La banque centrale baisse ses taux. Les actions ont plutôt tendance à…') + '</h2>' + rule +
       (state ? '<div class="dj-fb" style="background:#FFFFFF;color:#0A0B0D;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)">' +
           '<span style="font-size:17px;font-weight:900;color:' + (state === 'up' ? '#14804A' : '#C2361F') + '">' + (state === 'up' ? 'En général, oui ! +10 XP' : 'Plutôt l’inverse.') + '</span>' +
@@ -107,7 +123,7 @@ function showDaily(force) {
   let type = defiSel.value;
   if (type === 'none' && !force) { daily.replaceChildren(); return; }
   if (type === 'auto' || type === 'none') { type = DJ_ORDER[djCount % 3]; djCount++; try { localStorage.setItem('proto-dj', String(djCount)); } catch (e) {} }
-  const [longDate] = djDate();
+  const [ddCls, ddHTML] = djDateHTML();
   const conf = [['#FF5A3C', 40, 70, 25], ['#F5A524', 270, 60, -20], ['#2BD67B', 300, 300, 35], ['#FFFFFF', 50, 330, -30], ['#8B7CF6', 250, 380, 15], ['#FFC93C', 90, 180, 50]]
     .map(([c, x, y, r]) => version === 'C' ? [({ '#FF5A3C': '#E0251B', '#8B7CF6': '#FFFFFF', '#FFC93C': '#FFFFFF' })[c] || c, x, y, r] : [c, x, y, r])
     .map(([c, x, y, r]) => '<span class="dj-conf" style="left:' + x + 'px;top:' + y + 'px;background:' + c + ';transform:rotate(' + r + 'deg)"></span>').join('');
@@ -115,7 +131,7 @@ function showDaily(force) {
   daily.innerHTML = '<div class="dj dj-' + version + '" role="dialog" aria-label="Défi du jour">' +
     (version === 'C' ? djSnow() : '') + '<div class="dj-rays" aria-hidden="true"></div>' + (version === 'C' ? DJ_XMAS.bauble + DJ_XMAS.garland + DJ_XMAS.ground + DJ_XMAS.holly : '<div class="dj-sun" aria-hidden="true"></div>') +
     '<button type="button" class="dj-later" data-dj="close">Plus tard</button>' +
-    '<div class="dj-title"><div class="dj-title-in"><b>Le défi</b><b>du jour</b><span class="dj-date">' + (version === 'C' ? djXmasDate() : longDate) + '</span></div></div>' +
+    '<div class="dj-title"><div class="dj-title-in"><b>Le défi</b><b>du jour</b><span class="dj-date ' + ddCls + '">' + ddHTML + '</span></div></div>' +
     '<div class="dj-back b2" aria-hidden="true"></div><div class="dj-back b1" aria-hidden="true"></div>' +
     '<div class="dj-card"><div class="dj-flip"><div class="dj-face dj-mys" aria-hidden="true"><span class="c1"></span><span class="c2"></span>' + conf + '<span class="q">?</span><span class="lbl" style="display:flex;align-items:center;gap:8px">' + LOGO_SVG + 'Défi du jour</span></div>' + djFront(type, null) + '</div></div>' +
     '<div class="dj-actions">' + djActions(type, null) + '</div></div>';
